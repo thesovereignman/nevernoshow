@@ -48,7 +48,7 @@ p{text-wrap:pretty}
 .nav{position:sticky;top:0;z-index:40;background:rgba(15,18,23,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .nav img{height:28px;width:auto}
-.nav .acts{display:flex;gap:10px}
+.nav .acts{display:flex;align-items:center;gap:10px}
 
 /* art: scenes dissolve into the ink canvas */
 .art{position:relative}
@@ -190,6 +190,29 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer img{height:24px;width:auto}
 
+/* offer */
+.offer{padding-top:40px}
+.offer .panel{margin-top:64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line-2);border-radius:16px;background:linear-gradient(160deg,rgba(25,217,154,.06),rgba(22,27,36,.6) 45%),var(--surface);overflow:hidden}
+.offer .buy{padding:48px;display:flex;flex-direction:column;align-items:flex-start}
+.offer .name{color:var(--white)}
+.offer .price{margin-top:28px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.offer .price b{font:600 76px/1 var(--sans);letter-spacing:-.04em}
+.offer .price span{font-size:18px;color:#C7CFDB}
+.offer .terms{margin-top:14px;font-size:17px;color:var(--white)}
+.offer .cancel{margin-top:8px}
+.offer .cta{margin-top:36px;width:100%}
+.offer .get{padding:48px;border-left:1px solid var(--line)}
+.offer .get .mono{display:block;margin-bottom:8px}
+.offer .get ol{list-style:none}
+.offer .get li{display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;color:#E2E8F0}
+.offer .get li:last-child{border-bottom:0;padding-bottom:0}
+.offer .get li i{font:500 12px/1.6 var(--mono);color:var(--lit);font-style:normal}
+.nav .lnk{font:500 14px/1 var(--sans);color:#C7CFDB;padding:0 8px}
+.nav .lnk:hover{color:var(--white)}
+.hero .offerline{margin-top:14px;font-size:15px;color:#C7CFDB}
+.m-only{display:none}
+.hero .offerline a{color:var(--white);border-bottom:1px solid rgba(255,255,255,.3)}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
@@ -210,6 +233,7 @@ footer img{height:24px;width:auto}
  .hero .art{margin:28px calc(-1 * var(--pad)) 0}
  .hero h1{font-size:42px;max-width:none}
  .hero .sub{font-size:17px;margin-top:18px}
+ .m-only{display:inline}
  .eyebrow{margin-bottom:18px}
  .cta{margin-top:26px}.cta .btn{flex:1 1 100%}
  .strip{grid-template-columns:1fr 1fr;margin-top:36px}
@@ -253,6 +277,11 @@ footer img{height:24px;width:auto}
  .fit{margin-top:40px}.box{padding:24px}
  .faq .grid{gap:24px}.faq summary{font-size:17px;padding:20px 0}.faq details p{padding-right:0;font-size:16px}
  .close{padding:104px 0 80px}
+ .offer .panel{grid-template-columns:1fr;margin-top:40px}
+ .offer .buy,.offer .get{padding:28px 20px}
+ .offer .get{border-left:0;border-top:1px solid var(--line)}
+ .offer .price b{font-size:60px}
+ .offer .cta .btn{flex:1 1 100%}
  .close .big{font-size:48px}
  .close .ask{font-size:19px}.close .ask+p{font-size:16px}
  .book{margin-top:56px;gap:36px}
@@ -266,7 +295,7 @@ footer img{height:24px;width:auto}
 
 <nav class="nav"><div class="wrap">
  <a href="#top" aria-label="NeverNoShow home"><img src="assets/logo/lockup-n-person-dark.svg" alt="NeverNoShow" width="155" height="28"></a>
- <div class="acts"><a class="btn alt sm hide-s" href="#book">Book a demo</a><button class="btn go sm" type="button" data-talk>Talk to someone now</button></div>
+ <div class="acts"><a class="lnk hide-s" href="#offer">Pricing</a><button class="btn alt sm hide-s" type="button" data-talk>Talk to someone now</button><a class="btn go sm" href="#offer">Get started</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -275,8 +304,9 @@ footer img{height:24px;width:auto}
    <span class="eyebrow mono"><i class="dot pulse"></i>Live video sales calls</span>
    <h1>Put the buyer on the call <span>while they still want it.</span></h1>
    <p class="sub">Someone clicks your ad and a video call with your rep starts right in the browser. When no rep is free, they book a slot and get reminded by text and email.</p>
-   <div class="cta"><button class="btn go" type="button" data-talk>Talk to someone now</button><a class="btn alt" href="#book">Book a demo</a></div>
+   <div class="cta"><a class="btn go" href="#offer">Get the Live Call System</a><button class="btn alt" type="button" data-talk>Talk to someone now</button></div>
    <p class="fine under">Skip the form. Skip the callback. Nothing to install.</p>
+   <p class="offerline">NeverNoShow Live Call System: $1,997 to start, then $397 a month.<br class="m-only"> Prefer a scheduled time? <a href="#book">Book a demo</a></p>
   </div>
   <figure class="art rv">
    <img src="assets/scenes/01-one-tap-portal.webp" srcset="assets/scenes/01-one-tap-portal-800.webp 800w, assets/scenes/01-one-tap-portal.webp 1280w" sizes="(max-width: 900px) 100vw, 60vw" width="1280" height="720" alt="A buyer taps his phone at a coffee counter and a glowing green ring connects him to a sales rep wearing a headset at his desk." fetchpriority="high">
@@ -292,14 +322,14 @@ footer img{height:24px;width:auto}
 
 <section class="vsl" id="watch"><div class="wrap">
  <div class="lead center rv">
-  <span class="mono">75 second walkthrough</span>
+  <span class="mono">68 second walkthrough</span>
   <h2 class="h2">Watch one buyer go from click to call.</h2>
  </div>
  <div class="player rv" id="player" data-src="assets/vsl/nevernoshow-vsl.mp4">
   <img src="assets/vsl/poster.webp" width="1280" height="720" alt="NeverNoShow walkthrough video. Your buyer clicked. Then ghosted." loading="lazy">
-  <button class="play" type="button" aria-label="Play the 75 second walkthrough"><span class="ring"><span class="tri"></span></span></button>
+  <button class="play" type="button" aria-label="Play the 68 second walkthrough"><span class="ring"><span class="tri"></span></span></button>
   <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-  <span class="meta mono">The one-tap call</span><span class="len mono">01:15</span>
+  <span class="meta mono">The one-tap call</span><span class="len mono">01:08</span>
  </div>
 </div></section>
 
@@ -412,6 +442,31 @@ footer img{height:24px;width:auto}
  </div>
 </div></section>
 
+<section class="sec offer" id="offer"><div class="wrap">
+ <div class="lead rv"><span class="mono">Pricing</span><h2 class="h2">NeverNoShow Live Call System</h2>
+  <p>One link in your ads. Your buyer is on a call before the interest cools.</p>
+  <p>For marketing agencies, AI automation shops, virtual-agent and tasking companies selling to local businesses. The tap opens the call in the browser.</p></div>
+ <div class="panel rv">
+  <div class="buy">
+   <span class="mono name">NeverNoShow Live Call System</span>
+   <div class="price"><b>$1,997</b><span>to start</span></div>
+   <p class="terms">Then $397 a month.</p>
+   <p class="fine cancel">You can cancel anytime, effective at the end of the current paid month.</p>
+   <div class="cta"><a class="btn go" href="https://go.nevernoshow.com/start/buy?team=coolestcompanyevercom-llc&amp;offer=o-nevernoshow-live-call-system">Get started</a><button class="btn alt" type="button" data-talk>Talk to someone now</button></div>
+   <p class="fine under">Want to see it first? Talk to someone now, or <a href="#book" style="color:var(--white);border-bottom:1px solid rgba(255,255,255,.3)">book a demo</a>.</p>
+  </div>
+  <div class="get"><span class="mono">What you get</span><ol>
+   <li><i>01</i><span>One link in your ads, your emails and your site buttons</span></li>
+   <li><i>02</i><span>Video call starts in the browser on the tap, nothing to install</span></li>
+   <li><i>03</i><span>Booking with text and email reminders when no rep is free</span></li>
+   <li><i>04</i><span>Scripts, slides and your prepared objection replies on screen</span></li>
+   <li><i>05</i><span>Sign and pay while still on the call, on your own Stripe</span></li>
+   <li><i>06</i><span>Every call recorded with a transcript and coaching notes</span></li>
+   <li><i>07</i><span>The live call, the booking and the follow-up in one workspace</span></li>
+  </ol></div>
+ </div>
+</div></section>
+
 <section class="sec faq" id="faq" style="padding-top:40px"><div class="wrap"><div class="grid">
  <div class="lead rv"><span class="mono">Questions</span><h2 class="h2">What buyers and sales leaders ask first.</h2></div>
  <div class="rv">
@@ -420,7 +475,7 @@ footer img{height:24px;width:auto}
   <details><summary>Where does the money go?<span class="plus"></span></summary><p>Into your own Stripe account. The buyer signs the agreement with their name and pays while they are still on the call.</p></details>
   <details><summary>Are calls recorded?<span class="plus"></span></summary><p>Yes. Each call is saved with a transcript and notes on what helped and what hurt the sale, so you can coach from real calls.</p></details>
   <details><summary>How do I put it on my ads?<span class="plus"></span></summary><p>You get one link. Put it in an ad, an email signature or a button on your site, and every tap goes to a live call or a booking.</p></details>
-  <details><summary>What does it cost?<span class="plus"></span></summary><p>It depends on your team and how you sell. We walk through pricing on the demo, against your own lead flow.</p></details>
+  <details><summary>What does it cost?<span class="plus"></span></summary><p>NeverNoShow Live Call System is $1,997 to start, then $397 a month. You can cancel anytime, effective at the end of the current paid month. You can start from the pricing section above, or talk it through with us live first.</p></details>
   <details><summary>Can I try it before I book anything?<span class="plus"></span></summary><p>Yes. This page runs on NeverNoShow. Press Talk to someone now and you reach our team live, or book a demo below.</p></details>
  </div>
 </div></div></section>
@@ -456,7 +511,7 @@ footer img{height:24px;width:auto}
  var p=document.getElementById('player');
  if(p){p.querySelector('.play').addEventListener('click',function(){
   // ANALYTICS: fire a "vsl_play" event here once tracking is wired.
-  var v=document.createElement('video');v.src=p.getAttribute('data-src');v.controls=true;v.autoplay=true;v.playsInline=true;v.poster='assets/vsl/poster.webp';
+  var v=document.createElement('video');v.src=p.getAttribute('data-src');v.controls=true;v.autoplay=true;v.playsInline=true;v.muted=false;v.volume=1;v.poster='assets/vsl/poster.webp';
   p.innerHTML='';p.appendChild(v);v.play&&v.play().catch(function(){});
  });}
 })();
