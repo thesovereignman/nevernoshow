@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://site.nevernoshow.com/sitemap.xml
+Sitemap: https://nevernoshow.com/sitemap.xml
