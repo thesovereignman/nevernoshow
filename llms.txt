@@ -1,0 +1,19 @@
+# NeverNoShow
+
+> NeverNoShow turns a click on your ad, email or website button into a live video call with your sales rep, right in the buyer's browser. If no rep is free, the buyer books a time and gets text and email reminders. Calls are recorded with a transcript and coaching notes. Buyers can sign an agreement and pay through your own Stripe account on the call.
+
+NeverNoShow is built for marketing agencies, AI automation shops, and virtual-agent and tasking companies that sell to local businesses.
+
+## Product
+- [NeverNoShow Live Call System](https://nevernoshow.com/): one link for ads, emails and site buttons. Live video call from one tap, nothing to install. Booking with text and email reminders when no rep is free. Scripts, slides and prepared objection replies on the rep's screen. Agreement and Stripe payment on the call. Recorded calls with transcript and coaching notes.
+
+## Pricing
+- $1,997 to start, then $397 a month. Cancel anytime, effective at the end of the current paid month.
+
+## Company
+- Operated by coolestcompanyever.com LLC.
+- Live calls run every day, 9am to 6pm Pacific. Outside those hours, buyers book a time.
+
+## Legal
+- [Privacy](https://nevernoshow.com/privacy)
+- [Terms](https://nevernoshow.com/terms)
