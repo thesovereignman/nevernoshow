@@ -7,6 +7,20 @@ NeverNoShow is built for marketing agencies, AI automation shops, and virtual-ag
 ## Product
 - [NeverNoShow Live Call System](https://nevernoshow.com/): one link for ads, emails and site buttons. Live video call from one tap, nothing to install. Booking with text and email reminders when no rep is free. Scripts, slides and prepared objection replies on the rep's screen. Agreement and Stripe payment on the call. Recorded calls with transcript and coaching notes.
 
+## Features
+- [Instant video calls](https://nevernoshow.com/features/instant-video-calls): a click on an ad, email or site button opens a live video call with your rep in the buyer's browser. Nothing to install.
+- [Booking and reminders](https://nevernoshow.com/features/booking-and-reminders): when no rep is free, the buyer books a time on the spot and gets text and email reminders.
+- [Agreements and payments](https://nevernoshow.com/features/agreements-and-payments): the buyer signs and pays through your own Stripe account on the call. Every call is recorded with a transcript and coaching notes.
+
+## Compare
+- [NeverNoShow vs Calendly](https://nevernoshow.com/compare/calendly): Calendly books a time. NeverNoShow starts a live video call on the click and books only when no rep is free.
+
+## Tools
+- [No-show cost calculator](https://nevernoshow.com/tools/no-show-cost-calculator): free in-browser calculator for the monthly and yearly cost of missed sales calls.
+
+## Guides
+- [How to reduce no-shows for sales calls](https://nevernoshow.com/blog/reduce-no-shows-sales-calls): seven fixes, from shrinking the wait to measuring show rate.
+
 ## Pricing
 - $1,997 to start, then $397 a month. Cancel anytime, effective at the end of the current paid month.
 
