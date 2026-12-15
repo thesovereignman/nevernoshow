@@ -483,7 +483,7 @@ function calc(){
  render(r);out.hidden=false;empty.hidden=true;
 }
 function render(r){
- set('r-noShowRate',pct(Math.round(r.noShowRate)));
+ set('r-noShowRate',pct(r.noShowRate));
  set('r-noShows',whole(r.noShows));
  set('r-lostDeals',one(r.lostDeals));
  set('r-lostMonth',money(r.lostMonth));
