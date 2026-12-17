@@ -1,8 +1,8 @@
 # NeverNoShow landing copy baseline
 
-Baseline structure modeled on doubleup.ai (checked 2026-12-14), rewritten in
-NeverNoShow's words with NeverNoShow's offer and claims only. The vendor is
-never named on public pages.
+Baseline structure is a StoryBrand sales page (checked 2026-12-14), rewritten in
+NeverNoShow's words with NeverNoShow's offer and claims only. Other vendors are
+not named on public pages.
 
 ## Section map
 
@@ -17,7 +17,7 @@ never named on public pages.
 | 7 | Getting started | Send us your pitch / Share your link / Take the calls. No setup-time promise |
 | 8 | The difference | Lead form and callback vs booking link vs NeverNoShow |
 | 9 | Is it for you | "Built for teams that close on a call." Fit / not a fit |
-| 10 | Pricing | $1,997 to start, then $397 a month. Cancel anytime, effective end of paid month |
+| 10 | The offer | Discovery happens on the live call. Pricing is tailored to the customer's needs and team setup. No public rate. |
 | 11 | FAQ | "Questions, answered." Opens with "What is NeverNoShow?" |
 | 12 | Close | "Your next buyer is one tap from your rep." This page runs on NeverNoShow: Talk now / Book a demo |
 
@@ -35,8 +35,8 @@ variants drift. All variant pages canonicalize to `/`.
 - Press logos, founder revenue/ad-spend stats, Trustpilot count and customer
   testimonials. That is their proof, not NeverNoShow's. No fake proof, ever.
   The proof substitute here is the live demo: this page runs on NeverNoShow.
-- "Unlimited seats" and per-plan pricing. NeverNoShow terms are $1,997 +
-  $397/mo; seat terms are not stated until Jason confirms them.
+- "Unlimited seats" and per-plan pricing. NeverNoShow does not publish a rate.
+  Discovery happens on the live call, and pricing is tailored to the team.
 - The full platform feature grid (CRM, dialer, own phone number, email from
   your domain, AI replies, webinars, hiring, Zapier, chat widget, meeting
   link for other calendars). Only features already claimed on
@@ -51,4 +51,5 @@ variants drift. All variant pages canonicalize to `/`.
 ## Voice rules
 
 Short sentences. Second person. No em dashes. Every claim traceable to the
-offer as sold. Price identical everywhere it appears.
+offer as sold. No public rate. The consultative pricing line is the same
+everywhere pricing is mentioned.
