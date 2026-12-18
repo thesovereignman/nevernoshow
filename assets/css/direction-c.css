@@ -12,8 +12,10 @@
   --muted: #92918f;
   --line: #e7e7de;
   --line-dark: #2c2c2c;
-  --cta: #ff4800;
-  --cta-hover: #df3f00;
+  /* Single source accent: exact mid tone of the 4A Anodized Dark Glass emerald orb (#1BE09E) */
+  --accent: #1be09e;
+  --accent-hover: #16c78c;
+  --accent-ink: #121212;
   --deep-green: #042729;
   --deep-green-line: #124346;
   --presence: #00b37a;
@@ -211,14 +213,17 @@ p { margin: 0; text-wrap: pretty; }
   white-space: nowrap;
 }
 .btn-primary {
-  background: var(--cta);
-  color: #ffffff;
-  border-color: var(--cta);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
 }
 .btn-primary:hover {
-  background: var(--cta-hover);
-  border-color: var(--cta-hover);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-ink);
 }
+.btn-primary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.chapter-close .btn-primary:focus-visible { outline-color: #ffffff; }
 .btn-secondary {
   background: transparent;
   color: var(--ink);
@@ -765,7 +770,7 @@ p { margin: 0; text-wrap: pretty; }
   text-transform: uppercase;
 }
 .ui-badge-live { background: var(--presence); color: #ffffff; }
-.ui-badge-cta { background: var(--cta); color: #ffffff; }
+.ui-badge-cta { background: var(--accent); color: var(--accent-ink); }
 .ui-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
