@@ -14,6 +14,37 @@
     isLive = true;
   }
 
+  // Preview QA override: ?hours=after forces the after-hours state, ?hours=live forces live hours.
+  try {
+    var forced = new URLSearchParams(window.location.search).get("hours");
+    if (forced === "after") isLive = false;
+    else if (forced === "live") isLive = true;
+  } catch (e) {}
+
+  // Hours state on <body>: drives accent colors (green live, orange after hours).
+  var body = document.body;
+  body.classList.toggle("hours-live", isLive);
+  body.classList.toggle("hours-after", !isLive);
+  body.setAttribute("data-hours", isLive ? "live" : "after");
+
+  // Icon state: green-orb 4A during live hours, orange-orb 4A after hours.
+  // Static HTML keeps the green icon for no-JS visitors and crawlers.
+  if (!isLive) {
+    document.querySelectorAll("img.brand-icon").forEach(function (img) {
+      img.setAttribute("src", "/assets/logo/n-person-4a-orange-primary.svg");
+    });
+    var iconMap = {
+      "/favicon.ico": "/favicon-orange.ico",
+      "/favicon.svg": "/favicon-orange.svg",
+      "/favicon-32.png": "/favicon-orange-32.png",
+      "/favicon-16.png": "/favicon-orange-16.png"
+    };
+    document.querySelectorAll('link[rel~="icon"]').forEach(function (link) {
+      var href = link.getAttribute("href");
+      if (iconMap[href]) link.setAttribute("href", iconMap[href]);
+    });
+  }
+
   var liveCtas = document.querySelectorAll("[data-live-cta]");
   liveCtas.forEach(function (el) {
     if (isLive) {

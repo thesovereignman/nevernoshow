@@ -1229,3 +1229,50 @@ p { margin: 0; text-wrap: pretty; }
   }
   .sticky-bar .btn { width: 100%; min-height: 48px; }
 }
+
+/* ============================================================
+   CONTEXTUAL ACCENTS
+   Emerald --accent (#1be09e) = live / the fix.
+   Orange --accent-urgent (#ff4800) = a buyer slipping away / waiting,
+   and the after-hours "Book a time" CTA state.
+   Context is set with data-context="live|urgent"; hours state with
+   body.hours-live / body.hours-after (set by direction-c.js).
+   ============================================================ */
+:root {
+  --accent-urgent: #ff4800;
+  --accent-urgent-hover: #e64200;
+  --accent-urgent-ink: #121212;
+}
+
+/* After hours: primary CTAs switch to the urgent orange */
+body.hours-after .btn-primary {
+  background: var(--accent-urgent);
+  border-color: var(--accent-urgent);
+  color: var(--accent-urgent-ink);
+}
+body.hours-after .btn-primary:hover {
+  background: var(--accent-urgent-hover);
+  border-color: var(--accent-urgent-hover);
+  color: var(--accent-urgent-ink);
+}
+body.hours-after .live-dot { background: var(--accent-urgent); }
+
+/* Problem chapter (urgent): orange accents on the dark band */
+[data-context="urgent"] .eyebrow { color: var(--accent-urgent); }
+[data-context="urgent"] .problem-copy .turn { box-shadow: inset 4px 0 0 var(--accent-urgent); padding-left: 16px; }
+[data-context="urgent"] .path-box:not(.win) { border-top: 4px solid var(--accent-urgent); }
+[data-context="urgent"] .steps-list li.bad { border-color: var(--accent-urgent); }
+[data-context="urgent"] .path-box.win { border-top: 4px solid var(--accent); }
+[data-context="urgent"] .path-box.win .steps-list li.ok { box-shadow: inset 4px 0 0 var(--accent); }
+
+/* Solution chapters (live): emerald accents */
+[data-context="live"] .marker-sq,
+[data-context="live"] .cat-tag { box-shadow: inset 0 -3px 0 var(--accent); }
+[data-context="live"] .ui-card-dark .ui-row.active { border-color: var(--accent); }
+
+/* Comparison: NeverNoShow column = live green, waiting columns = orange */
+#compare .cmp-table thead th.col-home { box-shadow: inset 0 4px 0 var(--accent); }
+#compare .cmp-table thead th.col-wait { box-shadow: inset 0 4px 0 var(--accent-urgent); }
+.cmp-table .col-nns { background: var(--stone); box-shadow: inset 0 0 0 0 var(--accent); }
+.cmp-table thead th.col-nns { box-shadow: inset 0 4px 0 var(--accent); }
+.cmp-table tbody td.col-nns { box-shadow: inset 4px 0 0 var(--accent); }
