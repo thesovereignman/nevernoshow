@@ -1109,7 +1109,7 @@ p { margin: 0; text-wrap: pretty; }
   color: #a9a9a3;
   max-width: 320px;
 }
-.footer-col h4 {
+.footer-col .footer-heading {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -1403,3 +1403,7 @@ section.close .card .btn { margin-top: auto; }
   section.close .card { padding: 22px 20px; }
   section.close .card .btn { width: 100%; min-height: 48px; }
 }
+
+/* SEO flow diagram (restored post-redesign) */
+.fig { margin: 28px 0 8px; }
+.fig img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
