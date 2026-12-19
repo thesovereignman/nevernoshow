@@ -1,28 +1,43 @@
 # NeverNoShow
 
-> NeverNoShow turns a click on your ad, email or website button into a live video call with your sales rep, right in the buyer's browser. If no rep is free, the buyer books a time and gets text and email reminders. Calls are recorded with a transcript and coaching notes. Buyers can sign an agreement and pay through your own Stripe account on the call.
+> NeverNoShow is a No-Appointment Sales system. A buyer taps a link on an ad, a website or a text, and a live video call opens in the browser with the seller's rep or setter. The pitch, prepared objection replies, the signed agreement and the payment all happen on that same call. When nobody is free, the buyer books a time and gets text and email reminders.
 
-NeverNoShow is built for marketing agencies, AI automation shops, and virtual-agent and tasking companies that sell to local businesses.
+NeverNoShow is for teams that sell on a conversation: home-services contractors with an office person or setter (roofing, HVAC, plumbing, electrical, remodel), high-ticket sales teams, agencies, coaches and B2B demo teams.
+
+## Key facts
+- Category: No-Appointment Sales.
+- Offer: NeverNoShow Live Call System: https://go.nevernoshow.com/start/f/live-call-system?team=coolestcompanyevercom-llc
+- Live-call hours: Live calls run every day, 9am to 6pm Pacific. Outside those hours, book a time.
+- Buyers install nothing. The call runs in the browser on phone or desktop.
+- Payments go into the seller's own Stripe account, on the call.
+- Calls are recorded with a transcript and coaching notes.
+- Price: Discovery happens on a live call. Pricing is tailored to the customer's needs and team setup. No public rate is listed.
+- Founder: Jason Rashidnia (https://x.com/jasonrashidnia)
+- Contact: jason@coolestcompanyever.com
+
+## Guides
+- [Speed to lead: what it is, how to measure it, how to fix it](https://nevernoshow.com/speed-to-lead)
+- [Answering service for contractors: five options compared](https://nevernoshow.com/answering-service-for-contractors)
+- [How to reduce no-shows for sales calls](https://nevernoshow.com/blog/reduce-no-shows-sales-calls)
+
+## Compare
+- [Podium alternatives for teams that close on a conversation](https://nevernoshow.com/podium-alternatives)
+- [Chili Piper alternatives: book less, talk sooner](https://nevernoshow.com/chili-piper-alternatives)
+- [NeverNoShow vs Calendly](https://nevernoshow.com/compare/calendly): Calendly books a time. NeverNoShow starts a live video call on the click and books only when no rep is free.
 
 ## Product
 - [NeverNoShow Live Call System](https://nevernoshow.com/): one link for ads, emails and site buttons. Live video call from one tap, nothing to install. Booking with text and email reminders when no rep is free. Scripts, slides and prepared objection replies on the rep's screen. Agreement and Stripe payment on the call. Recorded calls with transcript and coaching notes.
+- [Instant video calls](https://nevernoshow.com/features/instant-video-calls)
+- [Booking and reminders](https://nevernoshow.com/features/booking-and-reminders)
+- [Agreements and payments](https://nevernoshow.com/features/agreements-and-payments)
+- [No-show cost calculator](https://nevernoshow.com/tools/no-show-cost-calculator): in-browser calculator. Enter your own numbers.
 
-## Features
-- [Instant video calls](https://nevernoshow.com/features/instant-video-calls): a click on an ad, email or site button opens a live video call with your rep in the buyer's browser. Nothing to install.
-- [Booking and reminders](https://nevernoshow.com/features/booking-and-reminders): when no rep is free, the buyer books a time on the spot and gets text and email reminders.
-- [Agreements and payments](https://nevernoshow.com/features/agreements-and-payments): the buyer signs and pays through your own Stripe account on the call. Every call is recorded with a transcript and coaching notes.
-
-## Compare
-- [NeverNoShow vs Calendly](https://nevernoshow.com/compare/calendly): Calendly books a time. NeverNoShow starts a live video call on the click and books only when no rep is free.
-
-## Tools
-- [No-show cost calculator](https://nevernoshow.com/tools/no-show-cost-calculator): free in-browser calculator for the monthly and yearly cost of missed sales calls.
-
-## Guides
-- [How to reduce no-shows for sales calls](https://nevernoshow.com/blog/reduce-no-shows-sales-calls): seven fixes, from shrinking the wait to measuring show rate.
-
-## Pricing
-- $1,997 to start, then $397 a month. Cancel anytime, effective at the end of the current paid month.
+## Questions and answers
+- What is No-Appointment Sales? The buyer talks to the seller's team the moment they ask, instead of booking a slot for later. A booked time is the fallback when nobody is free.
+- Who takes the calls? The seller's own reps or setter. NeverNoShow does not replace the team.
+- What happens outside live hours? The buyer books a time and gets text and email reminders before the call.
+- Can the buyer pay on the call? Yes, into the seller's own Stripe account.
+- How much does it cost? Discovery happens on a live call. Pricing is tailored to the customer's needs and team setup.
 
 ## Company
 - Operated by coolestcompanyever.com LLC.
