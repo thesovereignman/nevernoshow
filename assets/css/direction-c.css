@@ -1276,3 +1276,79 @@ body.hours-after .live-dot { background: var(--accent-urgent); }
 .cmp-table .col-nns { background: var(--stone); box-shadow: inset 0 0 0 0 var(--accent); }
 .cmp-table thead th.col-nns { box-shadow: inset 0 4px 0 var(--accent); }
 .cmp-table tbody td.col-nns { box-shadow: inset 4px 0 0 var(--accent); }
+
+/* ============================================================
+   STORYBOARD STILLS (refined female-closer cast set)
+   ============================================================ */
+figure[class^="sb-"], .sb-half { margin: 0; }
+.sb-band { margin-top: 48px; border: 1px solid var(--line); background: var(--ink); overflow: hidden; }
+.sb-band img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; display: block; }
+.sb-problem { border-color: #2c2c2c; }
+.sb-problem img { object-position: 65% 50%; }
+.sb-oncall img { object-position: 52% 50%; }
+.sb-fit { border-color: var(--stone); }
+.sb-fit img { object-position: 55% 50%; }
+.sb-oncall + .proof-stack { margin-top: 48px; }
+
+/* 03 founder portrait */
+.guide-panel.sb-guide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; }
+.sb-guide .guide-copy .guide-sign { border-left: 2px solid var(--ink); padding-left: 20px; margin-top: 28px; }
+.sb-founder { border: 1px solid var(--stone); background: var(--canvas); }
+.sb-founder img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; display: block; }
+
+/* 04 plan step stills */
+.tri3-card:has(.sb-step) { padding: 0 0 32px; overflow: hidden; }
+.sb-step { border-bottom: 1px solid var(--line); }
+.sb-step img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 50%; display: block; }
+.tri3-card .sb-step + .marker-sq { margin: 28px 28px 0; }
+.tri3-card .sb-step ~ h3, .tri3-card .sb-step ~ p { margin-left: 28px; margin-right: 28px; }
+
+/* 06 compare diptych */
+.sb-diptych { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); background: var(--ink); gap: 2px; }
+.sb-half { position: relative; overflow: hidden; background: var(--ink); }
+.sb-half img { width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 40%; display: block; }
+.sb-half figcaption {
+  position: absolute; left: 16px; bottom: 16px;
+  padding: 7px 12px;
+  background: rgba(18, 18, 18, 0.78);
+  color: #ffffff;
+  font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  border-left: 4px solid var(--accent-urgent);
+}
+.sb-half-live figcaption { border-left-color: var(--accent); }
+.sb-diptych + .cmp-wrap { margin-top: 24px; }
+
+/* 08 FAQ side column */
+.sb-faq-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
+.sb-faq-media { position: sticky; top: 104px; border: 1px solid var(--line); }
+.sb-faq-media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 55%; display: block; }
+
+/* 09 close chapter still */
+.sb-close-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 56px; align-items: center; }
+.sb-close-media { border: 1px solid rgba(255, 255, 255, 0.18); }
+.sb-close-media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; display: block; }
+
+@media (max-width: 1024px) {
+  .guide-panel.sb-guide { grid-template-columns: 1fr; }
+  .sb-founder { max-width: 440px; }
+  .sb-faq-layout { grid-template-columns: 1fr; gap: 32px; }
+  .sb-faq-media { position: static; order: -1; }
+  .sb-close-layout { grid-template-columns: 1fr; gap: 36px; }
+  .sb-close-media { max-width: 460px; }
+}
+
+@media (max-width: 768px) {
+  .sb-band { margin-top: 32px; }
+  .sb-problem img { aspect-ratio: 4 / 5; object-position: 78% 50%; }
+  .sb-fit img { aspect-ratio: 4 / 5; object-position: 52% 50%; }
+  .sb-oncall img { aspect-ratio: 16 / 9; object-position: 55% 50%; }
+  .sb-oncall + .proof-stack { margin-top: 32px; }
+  .sb-founder { max-width: none; }
+  .tri3-card:has(.sb-step) { padding-bottom: 24px; }
+  .tri3-card .sb-step + .marker-sq { margin: 22px 20px 0; }
+  .tri3-card .sb-step ~ h3, .tri3-card .sb-step ~ p { margin-left: 20px; margin-right: 20px; }
+  .sb-diptych { grid-template-columns: 1fr; margin-top: 28px; }
+  .sb-half img { aspect-ratio: 16 / 9; object-position: 50% 38%; }
+  .sb-half figcaption { left: 12px; bottom: 12px; font-size: 11px; }
+  .sb-faq-media img { aspect-ratio: 16 / 9; object-position: 55% 62%; }
+}
