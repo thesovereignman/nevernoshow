@@ -1352,3 +1352,54 @@ figure[class^="sb-"], .sb-half { margin: 0; }
   .sb-half figcaption { left: 12px; bottom: 12px; font-size: 11px; }
   .sb-faq-media img { aspect-ratio: 16 / 9; object-position: 55% 62%; }
 }
+
+/* ============================================================
+   SUBPAGE TALK SECTION (#book) AND CTA ROWS
+   Replaces the removed embed widget slots with Direction C cards.
+   ============================================================ */
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.calc-cta .cta { margin-top: 20px; }
+section.close { padding: 96px 0 88px; border-top: 1px solid var(--line); }
+section.close .big {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 6vw, 80px);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+section.close .ask { margin-top: 24px; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+section.close .ask + p { margin-top: 12px; max-width: 60ch; font-size: 17px; line-height: 1.6; color: var(--body); }
+/* The section sits inside the 820px prose column, so the list stacks above the two cards. */
+.prose-narrow section.close > .wrap { padding: 0; }
+section.close .book { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 56px; align-items: start; }
+section.close .see ol { list-style: none; margin: 18px 0 0; padding: 0; }
+section.close .see li { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink); }
+section.close .see li i { font-family: var(--font-mono); font-size: 12px; font-weight: 600; font-style: normal; color: var(--body); }
+section.close .see .fine { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--body); }
+section.close .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+section.close .card { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid var(--line); border-top: 4px solid var(--accent); background: var(--cream); }
+section.close .card-book { border-top-color: var(--ink); }
+section.close .card .mono { font-size: 12px; }
+section.close .card h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 12px 0 12px;
+  color: var(--ink);
+}
+section.close .card p { font-size: 16px; line-height: 1.55; color: var(--body); margin: 0 0 24px; }
+section.close .card .btn { margin-top: auto; }
+
+@media (max-width: 900px) {
+  section.close { padding: 64px 0; }
+  section.close .book { gap: 32px; margin-top: 40px; }
+  section.close .cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cta .btn { width: 100%; min-height: 48px; }
+  section.close .card { padding: 22px 20px; }
+  section.close .card .btn { width: 100%; min-height: 48px; }
+}
