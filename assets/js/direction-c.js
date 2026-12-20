@@ -55,7 +55,7 @@
       }
       var baseContent = el.getAttribute("data-utm-content") || "";
       if (isLive) {
-        label.textContent = "Start a live call";
+        label.textContent = "Talk to a rep now";
         if (sub) sub.textContent = "Live in seconds, with a real person";
         if (videoIco) videoIco.removeAttribute("hidden");
         if (bookIco) bookIco.setAttribute("hidden", "");
