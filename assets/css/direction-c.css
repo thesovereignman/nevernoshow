@@ -1564,3 +1564,104 @@ section.close .card .btn { margin-top: auto; }
   .sticky-bar .btn-funnel .cta-label { font-size: 20px; }
   .sticky-bar .btn-funnel .cta-sub { font-size: 13px; }
 }
+
+/* ============================================================
+   PRICING: plans, Rep on Demand, usage rates, homepage band
+   ============================================================ */
+.pricing-main { padding-top: 0; }
+.pricing-hero { padding: 88px 0 72px; background: var(--canvas); }
+.pricing-hero .poster-h1 { margin-top: 16px; }
+.pricing-hero .lead-support { margin-top: 20px; }
+.pricing-hero .cta-row { margin-top: 32px; }
+.pricing-hero .hours-note { margin-top: 16px; }
+
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.plan-card {
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 36px 36px 40px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 6px 6px 0 rgba(18, 18, 18, 0.08);
+}
+.plan-card-feature { border-color: var(--ink); box-shadow: 6px 6px 0 var(--accent); }
+.plan-price { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.plan-amount { font-family: var(--font-display); font-size: 88px; line-height: 0.9; letter-spacing: 0.01em; color: var(--ink); }
+.plan-per { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--body); letter-spacing: 0.02em; }
+.plan-desc { margin-top: 18px; font-size: 17px; line-height: 1.55; color: var(--body); max-width: 44ch; }
+.plan-list { list-style: none; margin: 24px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.plan-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; font-weight: 500; color: var(--ink); }
+.plan-check { flex: 0 0 auto; margin-top: 3px; color: #0b7a55; }
+
+.rod-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+  border: 1px solid rgba(27, 224, 158, 0.35);
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 24px 60px -30px rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+}
+.rod-copy .poster-h2 { margin-top: 14px; }
+.rod-copy .lead-support { margin-top: 18px; }
+.rod-fulfilled { margin-top: 18px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.rod-terms { background: rgba(4, 39, 41, 0.55); border: 1px solid var(--deep-green-line); border-radius: 12px; padding: 28px; }
+.rod-base { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--deep-green-line); }
+.rod-amount { font-family: var(--font-display); font-size: 72px; line-height: 0.9; color: var(--accent); }
+.rod-unit { font-size: 36px; }
+.rod-label { font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #ffffff; }
+.rod-plus { margin-top: 18px; font-size: 15px; font-weight: 600; color: #d8d8d2; }
+.rod-choice { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 14px; align-items: stretch; margin-top: 12px; }
+.rod-option { border: 1.5px solid rgba(27, 224, 158, 0.45); border-radius: 10px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; background: rgba(27, 224, 158, 0.05); }
+.rod-opt-amount { font-family: var(--font-display); font-size: 44px; line-height: 1; color: #ffffff; }
+.rod-opt-label { font-size: 14px; line-height: 1.4; color: #d8d8d2; }
+.rod-or { align-self: center; font-family: var(--font-mono); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+
+.usage-grid { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-left: 1px solid var(--line); }
+.usage-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #ffffff; }
+.usage-item:nth-child(6n+4), .usage-item:nth-child(6n+5), .usage-item:nth-child(6n+6) { background: var(--cream); }
+.usage-k { font-size: 16px; font-weight: 600; color: var(--ink); }
+.usage-v { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: #0b7a55; white-space: nowrap; }
+.usage-item:last-child { grid-column: span 1; }
+.pricing-faq { margin-top: 32px; max-width: 860px; }
+
+.pricing-band-section { border-top: 1px solid var(--line); }
+.price-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+.price-band-card { display: flex; flex-direction: column; gap: 10px; padding: 28px; border: 2px solid var(--ink); border-radius: 12px; background: #ffffff; color: var(--ink); box-shadow: 5px 5px 0 rgba(18, 18, 18, 0.08); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.price-band-card:hover { transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--accent); }
+.price-band-rod { background: var(--deep-green); border-color: var(--deep-green); color: #ffffff; }
+.price-band-rod .eyebrow { color: var(--accent); }
+.price-band-amount { font-family: var(--font-display); font-size: 60px; line-height: 0.95; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price-band-amount span { font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+.price-band-note { font-size: 15px; line-height: 1.5; color: var(--body); }
+.price-band-rod .price-band-note { color: #d8d8d2; }
+.price-band-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
+
+@media (max-width: 1024px) {
+  .rod-band { grid-template-columns: 1fr; padding: 36px; }
+  .usage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .price-band { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .pricing-hero { padding: 56px 0 48px; }
+  .plan-grid { grid-template-columns: 1fr; gap: 20px; }
+  .plan-card { padding: 28px 22px 30px; }
+  .plan-amount { font-size: 68px; }
+  .rod-band { padding: 26px 20px; gap: 24px; }
+  .rod-terms { padding: 20px 16px; }
+  .rod-amount { font-size: 56px; }
+  .rod-choice { grid-template-columns: 1fr; }
+  .rod-or { justify-self: center; }
+  .usage-grid { grid-template-columns: 1fr; }
+  .price-band-card { padding: 22px 20px; }
+  .price-band-amount { font-size: 52px; }
+  .price-band-actions { flex-direction: column; align-items: stretch; }
+}
+.plan-cta { margin-top: 28px; }
+.plan-cta .btn-funnel { width: 100%; min-width: 0; }
+.plan-pay-note { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--body); text-align: center; }
+.rod-cta { margin-top: 22px; }
