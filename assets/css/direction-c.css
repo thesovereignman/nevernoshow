@@ -1462,7 +1462,7 @@ section.close .card .btn { margin-top: auto; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1200 / 840;
+  aspect-ratio: 1200 / 720;
   object-fit: contain;
   border: 2px solid var(--ink);
   background: var(--cream);
