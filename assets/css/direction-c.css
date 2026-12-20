@@ -1934,3 +1934,56 @@ section.close .card .btn { margin-top: auto; }
   .pr-funnel { gap: 8px; }
 }
 
+
+/* ============================================================
+   PLAN v5: story block removed, 3 cast step cards, mobile-first (Dec 19 2026)
+   ============================================================ */
+.pl-chapter { padding: 56px 0 60px; }
+.pl-head .poster-h2 { margin-top: 12px; }
+.pl-steps {
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+}
+.pl-card {
+  min-width: 0; overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.pl-media { margin: 0; aspect-ratio: 16 / 10; background: #042729; overflow: hidden; border-bottom: 1px solid var(--line); }
+.pl-media picture, .pl-media img { display: block; width: 100%; height: 100%; }
+.pl-media img { object-fit: cover; object-position: 50% 50%; }
+.pl-media-screen { background: #fcd3b8; }
+.pl-media-screen img { object-fit: contain; }
+.pl-body { padding: 18px 18px 22px; }
+.pl-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 36px; height: 28px; padding: 0 10px; border-radius: 999px;
+  background: #042729; color: #1be09e;
+  font-family: var(--font-mono); font-weight: 600; font-size: 13px; letter-spacing: 0.06em;
+}
+.pl-card h3 { font-size: 24px; line-height: 1.15; margin: 14px 0 8px; }
+.pl-card p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--body); }
+.pl-cta { margin-top: 28px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.pl-cta .btn { width: 100%; min-height: 64px; }
+.pl-cta .hours-note { margin: 0; }
+
+@media (max-width: 359px) {
+  .pl-body { padding: 16px 16px 20px; }
+  .pl-card h3 { font-size: 22px; }
+}
+
+@media (min-width: 768px) {
+  .pl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .pl-cta { align-items: flex-start; }
+  .pl-cta .btn { width: auto; min-width: 320px; }
+}
+
+@media (min-width: 1024px) {
+  .pl-chapter { padding: 88px 0; }
+  .pl-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+  .pl-body { padding: 22px 24px 28px; }
+  .pl-card h3 { font-size: 26px; }
+  .pl-cta { margin-top: 36px; }
+}
+
