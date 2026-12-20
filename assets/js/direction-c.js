@@ -21,36 +21,30 @@
     else if (forced === "live") isLive = true;
   } catch (e) {}
 
-  // Hours state on <body>: drives accent colors (green live, orange after hours).
+  // Hours state on <body>. The emerald brand accent and the green-orb logo
+  // and favicon stay the same in live hours and after hours.
   var body = document.body;
   body.classList.toggle("hours-live", isLive);
   body.classList.toggle("hours-after", !isLive);
   body.setAttribute("data-hours", isLive ? "live" : "after");
 
-  // Icon state: green-orb 4A during live hours, orange-orb 4A after hours.
-  // Static HTML keeps the green icon for no-JS visitors and crawlers.
-  if (!isLive) {
-    document.querySelectorAll("img.brand-icon").forEach(function (img) {
-      img.setAttribute("src", "/assets/logo/n-person-4a-orange-primary.svg");
-    });
-    var iconMap = {
-      "/favicon.ico": "/favicon-orange.ico",
-      "/favicon.svg": "/favicon-orange.svg",
-      "/favicon-32.png": "/favicon-orange-32.png",
-      "/favicon-16.png": "/favicon-orange-16.png"
-    };
-    document.querySelectorAll('link[rel~="icon"]').forEach(function (link) {
-      var href = link.getAttribute("href");
-      if (iconMap[href]) link.setAttribute("href", iconMap[href]);
-    });
-  }
-
   var liveCtas = document.querySelectorAll("[data-live-cta]");
   liveCtas.forEach(function (el) {
+    // Funnel-style buttons keep their label and subline in child spans.
+    var label = el.querySelector(".cta-label") || el;
+    var sub = el.querySelector(".cta-sub-text");
+    var videoIco = el.querySelector(".cta-sub .cta-ico:not(.cta-ico-book)");
+    var bookIco = el.querySelector(".cta-sub .cta-ico-book");
     if (isLive) {
-      el.textContent = "Start a live call";
+      label.textContent = "Start a live call";
+      if (sub) sub.textContent = "Live in seconds, with a real person";
+      if (videoIco) videoIco.removeAttribute("hidden");
+      if (bookIco) bookIco.setAttribute("hidden", "");
     } else {
-      el.textContent = "Book a time";
+      label.textContent = "Book a time";
+      if (sub) sub.textContent = "Live calls 9am to 6pm PT";
+      if (videoIco) videoIco.setAttribute("hidden", "");
+      if (bookIco) bookIco.removeAttribute("hidden");
       if (el.href && el.href.indexOf("_talk_now") !== -1) {
         el.href = el.href.replace("_talk_now", "_book_time");
       }
