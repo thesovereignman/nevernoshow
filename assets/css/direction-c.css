@@ -1407,3 +1407,77 @@ section.close .card .btn { margin-top: auto; }
 /* SEO flow diagram (restored post-redesign) */
 .fig { margin: 28px 0 8px; }
 .fig img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+
+/* Story section: problem-solved story + old handoff vs live room contrast */
+.guide-panel.sb-story { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; }
+.sb-story .guide-copy p.story-fix {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--canvas);
+  color: var(--ink);
+  font-weight: 600;
+}
+.story-contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+}
+.story-col { padding: 22px 20px 24px; }
+.story-old { background: var(--ink); color: #e4e4de; }
+.story-live { background: var(--canvas); color: var(--ink); }
+.story-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-weight: 600; font-size: 12px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.story-tag i { width: 10px; height: 10px; display: inline-block; }
+.story-old .story-tag { color: var(--stone); }
+.story-old .story-tag i { background: var(--accent-urgent); }
+.story-live .story-tag { color: var(--ink); }
+.story-live .story-tag i { background: var(--accent); }
+.story-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: none; }
+.story-steps li {
+  display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start;
+  padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.35;
+}
+.story-steps li i { font-style: normal; font-family: var(--font-mono); font-size: 11px; line-height: 1.7; }
+.story-old .story-steps li { border: 1px solid var(--line-dark); color: #e4e4de; }
+.story-old .story-steps li i { color: var(--muted); }
+.story-old .story-steps li.bad { border-color: #5b2626; background: #231414; color: #ffb8b8; }
+.story-old .story-steps li.bad i { color: var(--accent-urgent); }
+.story-live .story-steps li { border: 1px solid var(--stone); background: var(--cream); color: var(--ink); }
+.story-live .story-steps li i { color: var(--body); }
+.story-live .story-steps li.ok { border-color: var(--accent); background: #e6fbf3; }
+.story-live .story-steps li.ok i { color: var(--presence); }
+
+@media (max-width: 1024px) {
+  .guide-panel.sb-story { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .story-contrast { grid-template-columns: 1fr; }
+  .story-col { padding: 18px 16px 20px; }
+  .sb-story .guide-copy p.story-fix { padding: 14px 14px; }
+}
+
+/* ============================================================
+   ON THE CALL: DIRECTION C LIVE ROOM ILLUSTRATIONS (#on-the-call)
+   Replaces the placeholder UI fragment cards with the six
+   cast-matched live room illustrations, one per proof stage.
+   ============================================================ */
+#on-the-call .proof-stage:has(.room-ill) { padding: 20px; }
+#on-the-call .room-ill {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 840;
+  object-fit: contain;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+}
+@media (max-width: 768px) {
+  #on-the-call .proof-stage:has(.room-ill) { padding: 10px; }
+  #on-the-call .room-ill { border-width: 1.5px; }
+}
