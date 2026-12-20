@@ -12,13 +12,21 @@ NeverNoShow is for teams that sell on a conversation: home-services contractors 
 - Payments go into the seller's own Stripe account, on the call.
 - Calls are recorded with a transcript and coaching notes.
 - Price: Discovery happens on a live call. Pricing is tailored to the customer's needs and team setup. No public rate is listed.
-- Founder: Jason Rashidnia (https://x.com/jasonrashidnia)
 - Contact: jason@coolestcompanyever.com
 
 ## Guides
 - [Speed to lead: what it is, how to measure it, how to fix it](https://nevernoshow.com/speed-to-lead)
 - [Answering service for contractors: five options compared](https://nevernoshow.com/answering-service-for-contractors)
 - [How to reduce no-shows for sales calls](https://nevernoshow.com/blog/reduce-no-shows-sales-calls)
+
+## Contractors by trade
+- [Speed to lead for contractors, by trade](https://nevernoshow.com/speed-to-lead/contractors): hub linking the trade guides below.
+- [Roofing speed to lead](https://nevernoshow.com/speed-to-lead/roofing)
+- [HVAC speed to lead](https://nevernoshow.com/speed-to-lead/hvac)
+- [Plumbing speed to lead](https://nevernoshow.com/speed-to-lead/plumbing)
+- [Electrical speed to lead](https://nevernoshow.com/speed-to-lead/electrical)
+- [Remodeling speed to lead](https://nevernoshow.com/speed-to-lead/remodeling)
+- [Speed to lead scorecard for contractors](https://nevernoshow.com/tools/speed-to-lead-scorecard): free in-browser fill-in sheet. Log your own leads and see how many reached a conversation and how long they waited.
 
 ## Compare
 - [Podium alternatives for teams that close on a conversation](https://nevernoshow.com/podium-alternatives)
