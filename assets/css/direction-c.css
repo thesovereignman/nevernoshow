@@ -1909,3 +1909,28 @@ section.close .card .btn { margin-top: auto; }
   .pr-new .pr-cta { margin-top: auto; }
 }
 
+
+/* ============================================================
+   PROBLEM v4: centered usual-way funnel with a faint crimson warning tint (Dec 19 2026)
+   ============================================================ */
+.pr-old {
+  background: linear-gradient(180deg, rgba(185, 48, 48, 0.07) 0%, rgba(185, 48, 48, 0.02) 45%, rgba(185, 48, 48, 0) 100%), #171717;
+  border: 1px solid rgba(220, 76, 76, 0.22);
+  border-top: 1px solid rgba(220, 76, 76, 0.22);
+}
+.pr-old .pr-tag { color: #d97777; }
+.pr-old .pr-big { color: rgba(217, 119, 119, 0.32); }
+.pr-funnel { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.pr-funnel li { margin-inline: auto; }
+.pr-funnel li:not(:first-child):not(:last-child) {
+  background: rgba(180, 48, 48, 0.12);
+  border-color: rgba(220, 76, 76, 0.18);
+  color: #e8d4d4;
+}
+.pr-funnel li:first-child,
+.pr-funnel li:last-child { background: #f2f2ea; border-color: #f2f2ea; color: var(--ink); font-weight: 600; }
+
+@media (min-width: 1024px) {
+  .pr-funnel { gap: 8px; }
+}
+
