@@ -21,8 +21,9 @@
   --presence: #00b37a;
 
   /* Category Markers (labels, 32px icon squares, and media stages only) */
-  --m-orange: #fa7b34;
-  --m-orange-bg: #fecfb5;
+  /* Category marker tints: mint green (was a peach tone) so the palette stays free of orange */
+  --m-orange: #0f8f66;
+  --m-orange-bg: #c9f3e2;
   --m-blue: #3896fa;
   --m-blue-bg: #b4e0ff;
   --m-yellow: #ffdd4e;
@@ -1232,36 +1233,25 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ============================================================
    CONTEXTUAL ACCENTS
-   Emerald --accent (#1be09e) = live / the fix.
-   Orange --accent-urgent (#ff4800) = a buyer slipping away / waiting,
-   and the after-hours "Book a time" CTA state.
+   Emerald --accent (#1be09e) = the single branded accent, in live
+   hours and after hours alike. Negative "old way / waiting" contrast
+   uses a muted neutral slate (--accent-neutral), never orange.
    Context is set with data-context="live|urgent"; hours state with
    body.hours-live / body.hours-after (set by direction-c.js).
    ============================================================ */
 :root {
-  --accent-urgent: #ff4800;
-  --accent-urgent-hover: #e64200;
-  --accent-urgent-ink: #121212;
+  --accent-neutral: #8b95a3;
+  --accent-neutral-ink: #c9ced6;
 }
 
-/* After hours: primary CTAs switch to the urgent orange */
-body.hours-after .btn-primary {
-  background: var(--accent-urgent);
-  border-color: var(--accent-urgent);
-  color: var(--accent-urgent-ink);
-}
-body.hours-after .btn-primary:hover {
-  background: var(--accent-urgent-hover);
-  border-color: var(--accent-urgent-hover);
-  color: var(--accent-urgent-ink);
-}
-body.hours-after .live-dot { background: var(--accent-urgent); }
+/* After hours: primary CTAs keep the emerald funnel style (no color switch) */
+body.hours-after .live-dot { background: var(--accent); }
 
-/* Problem chapter (urgent): orange accents on the dark band */
-[data-context="urgent"] .eyebrow { color: var(--accent-urgent); }
-[data-context="urgent"] .problem-copy .turn { box-shadow: inset 4px 0 0 var(--accent-urgent); padding-left: 16px; }
-[data-context="urgent"] .path-box:not(.win) { border-top: 4px solid var(--accent-urgent); }
-[data-context="urgent"] .steps-list li.bad { border-color: var(--accent-urgent); }
+/* Problem chapter: neutral slate accents mark the "old way" on the dark band */
+[data-context="urgent"] .eyebrow { color: var(--accent-neutral-ink); }
+[data-context="urgent"] .problem-copy .turn { box-shadow: inset 4px 0 0 var(--accent-neutral); padding-left: 16px; }
+[data-context="urgent"] .path-box:not(.win) { border-top: 4px solid var(--accent-neutral); }
+[data-context="urgent"] .steps-list li.bad { border-color: var(--accent-neutral); }
 [data-context="urgent"] .path-box.win { border-top: 4px solid var(--accent); }
 [data-context="urgent"] .path-box.win .steps-list li.ok { box-shadow: inset 4px 0 0 var(--accent); }
 
@@ -1270,9 +1260,9 @@ body.hours-after .live-dot { background: var(--accent-urgent); }
 [data-context="live"] .cat-tag { box-shadow: inset 0 -3px 0 var(--accent); }
 [data-context="live"] .ui-card-dark .ui-row.active { border-color: var(--accent); }
 
-/* Comparison: NeverNoShow column = live green, waiting columns = orange */
+/* Comparison: NeverNoShow column = live green, waiting columns = neutral slate */
 #compare .cmp-table thead th.col-home { box-shadow: inset 0 4px 0 var(--accent); }
-#compare .cmp-table thead th.col-wait { box-shadow: inset 0 4px 0 var(--accent-urgent); }
+#compare .cmp-table thead th.col-wait { box-shadow: inset 0 4px 0 var(--accent-neutral); }
 .cmp-table .col-nns { background: var(--stone); box-shadow: inset 0 0 0 0 var(--accent); }
 .cmp-table thead th.col-nns { box-shadow: inset 0 4px 0 var(--accent); }
 .cmp-table tbody td.col-nns { box-shadow: inset 4px 0 0 var(--accent); }
@@ -1313,7 +1303,7 @@ figure[class^="sb-"], .sb-half { margin: 0; }
   background: rgba(18, 18, 18, 0.78);
   color: #ffffff;
   font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-  border-left: 4px solid var(--accent-urgent);
+  border-left: 4px solid var(--accent-neutral);
 }
 .sb-half-live figcaption { border-left-color: var(--accent); }
 .sb-diptych + .cmp-wrap { margin-top: 24px; }
@@ -1435,7 +1425,7 @@ section.close .card .btn { margin-top: auto; }
 }
 .story-tag i { width: 10px; height: 10px; display: inline-block; }
 .story-old .story-tag { color: var(--stone); }
-.story-old .story-tag i { background: var(--accent-urgent); }
+.story-old .story-tag i { background: var(--accent-neutral); }
 .story-live .story-tag { color: var(--ink); }
 .story-live .story-tag i { background: var(--accent); }
 .story-steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: none; }
@@ -1447,7 +1437,7 @@ section.close .card .btn { margin-top: auto; }
 .story-old .story-steps li { border: 1px solid var(--line-dark); color: #e4e4de; }
 .story-old .story-steps li i { color: var(--muted); }
 .story-old .story-steps li.bad { border-color: #5b2626; background: #231414; color: #ffb8b8; }
-.story-old .story-steps li.bad i { color: var(--accent-urgent); }
+.story-old .story-steps li.bad i { color: var(--accent-neutral-ink); }
 .story-live .story-steps li { border: 1px solid var(--stone); background: var(--cream); color: var(--ink); }
 .story-live .story-steps li i { color: var(--body); }
 .story-live .story-steps li.ok { border-color: var(--accent); background: #e6fbf3; }
@@ -1480,4 +1470,97 @@ section.close .card .btn { margin-top: auto; }
 @media (max-width: 768px) {
   #on-the-call .proof-stage:has(.room-ill) { padding: 10px; }
   #on-the-call .room-ill { border-width: 1.5px; }
+}
+
+/* ============================================================
+   FUNNEL-MATCHED LIVE CALL BUTTON (.btn-funnel)
+   Mirrors the tap-to-call button on the NeverNoShow funnel:
+   28px rounded rectangle, top-to-bottom green gradient, bold label
+   over a video-icon subline, inset top highlight, bottom inner
+   shade, soft drop shadow, pulsing glow ring, hover lift.
+   Label and subline are white, exactly as on the funnel button.
+   ============================================================ */
+.btn-primary.btn-funnel {
+  --funnel-glow: 0, 179, 122;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding: 20px 32px 22px;
+  border: 0;
+  border-radius: 28px;
+  background: linear-gradient(rgb(51, 194, 149), rgb(0, 179, 122));
+  color: #ffffff;
+  white-space: normal;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.14), 0 1px 2px rgba(20, 22, 26, 0.22), 0 10px 26px -8px rgba(var(--funnel-glow), 0.7), 0 0 0 0 rgba(var(--funnel-glow), 0.5);
+  transition: transform 0.18s ease, filter 0.18s ease;
+  animation: nns-funnel-glow 1.8s ease-in-out infinite;
+}
+.btn-primary.btn-funnel .cta-label {
+  font-family: var(--font-funnel-label);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+.btn-primary.btn-funnel .cta-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: #ffffff;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+.btn-funnel .cta-ico { flex-shrink: 0; width: 17px; height: 17px; }
+.btn-funnel .cta-ico[hidden] { display: none; }
+
+/* Compact single-line version for the desktop nav */
+.btn-primary.btn-funnel.btn-funnel-compact {
+  flex-direction: row;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.btn-primary.btn-funnel.btn-funnel-compact .cta-label { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+
+.btn-primary.btn-funnel:hover {
+  background: linear-gradient(rgb(51, 194, 149), rgb(0, 179, 122));
+  color: #ffffff;
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.btn-primary.btn-funnel:active { transform: translateY(1px); }
+.btn-primary.btn-funnel:focus-visible { outline: 3px solid #0b7a55; outline-offset: 3px; }
+.chapter-close .btn-primary.btn-funnel:focus-visible,
+.close .btn-primary.btn-funnel:focus-visible { outline-color: #ffffff; }
+
+@keyframes nns-funnel-glow {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.14), 0 1px 2px rgba(20, 22, 26, 0.22), 0 10px 26px -8px rgba(0, 179, 122, 0.7), 0 0 0 0 rgba(0, 179, 122, 0.5); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.14), 0 1px 2px rgba(20, 22, 26, 0.22), 0 10px 26px -8px rgba(0, 179, 122, 0.7), 0 0 0 14px rgba(0, 179, 122, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary.btn-funnel { animation: none; transition: none; }
+  .btn-primary.btn-funnel:hover, .btn-primary.btn-funnel:active { transform: none; }
+}
+
+/* Hero CTA: funnel-sized on desktop, full width on phones */
+.hero .cta-row .btn-funnel { min-width: min(100%, 420px); }
+@media (min-width: 769px) {
+  .cta-row .btn-funnel:not(.btn-funnel-compact) { min-width: 340px; }
+}
+@media (max-width: 768px) {
+  .btn-primary.btn-funnel:not(.btn-funnel-compact) { width: 100%; padding: 18px 16px 20px; }
+  .sticky-bar .btn-funnel { padding: 12px 16px 13px; border-radius: 22px; gap: 3px; }
+  .sticky-bar .btn-funnel .cta-label { font-size: 20px; }
+  .sticky-bar .btn-funnel .cta-sub { font-size: 13px; }
 }
