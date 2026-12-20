@@ -1457,19 +1457,21 @@ section.close .card .btn { margin-top: auto; }
    Replaces the placeholder UI fragment cards with the six
    cast-matched live room illustrations, one per proof stage.
    ============================================================ */
-#on-the-call .proof-stage:has(.room-ill) { padding: 20px; }
+#on-the-call .proof-stage:has(.room-ill) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
 #on-the-call .room-ill {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1200 / 720;
   object-fit: contain;
-  border: 2px solid var(--ink);
-  background: var(--cream);
-}
-@media (max-width: 768px) {
-  #on-the-call .proof-stage:has(.room-ill) { padding: 10px; }
-  #on-the-call .room-ill { border-width: 1.5px; }
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.05);
 }
 
 /* ============================================================
@@ -1953,7 +1955,7 @@ section.close .card .btn { margin-top: auto; }
 .pl-media { margin: 0; aspect-ratio: 16 / 10; background: #042729; overflow: hidden; border-bottom: 1px solid var(--line); }
 .pl-media picture, .pl-media img { display: block; width: 100%; height: 100%; }
 .pl-media img { object-fit: cover; object-position: 50% 50%; }
-.pl-media-screen { background: #fcd3b8; }
+.pl-media-screen { background: #ffffff; }
 .pl-media-screen img { object-fit: contain; }
 .pl-body { padding: 18px 18px 22px; }
 .pl-num {
