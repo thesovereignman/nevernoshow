@@ -103,3 +103,82 @@
     });
   }
 })();
+
+// 4. Measurement: CTA clicks and calculator use (Google Analytics 4 + Meta Pixel).
+// Non-blocking: listeners only queue events; navigation is never delayed.
+(function () {
+  function ga(name, params) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, params);
+      else if (window.dataLayer) window.dataLayer.push(["event", name, params]);
+    } catch (e) {}
+  }
+  function meta(name, params) {
+    try {
+      if (typeof window.fbq === "function") window.fbq("track", name, params);
+    } catch (e) {}
+  }
+  function ctaId(a) {
+    try {
+      var c = new URL(a.href, window.location.href).searchParams.get("utm_content");
+      if (c) return c;
+    } catch (e) {}
+    return a.id || "cta";
+  }
+  function ctaLocation(a) {
+    if (a.closest(".sticky-bar")) return "sticky";
+    if (a.closest(".hero, [class*=hero]")) return "hero";
+    if (a.closest("header, nav, .site-header, #mobile-drawer")) return "nav";
+    if (a.closest("footer")) return "footer";
+    return "body";
+  }
+
+  document.addEventListener(
+    "click",
+    function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+      if (!a) return;
+      var url;
+      try { url = new URL(a.href, window.location.href); } catch (e) { return; }
+      if (url.hostname !== "go.nevernoshow.com") return;
+
+      var id = ctaId(a);
+      var label = (a.textContent || "").trim();
+      var isBook =
+        /book/i.test(label) ||
+        /book_time/i.test(id) ||
+        /book_time/i.test(url.searchParams.get("utm_content") || "");
+      var name = isBook ? "book_time_click" : "start_live_call_click";
+      var params = {
+        cta_id: id,
+        cta_location: ctaLocation(a),
+        cta_text: label.slice(0, 60),
+        live_hours: document.body.getAttribute("data-hours") !== "after",
+        link_url: url.origin + url.pathname,
+        page_path: window.location.pathname,
+        transport_type: "beacon"
+      };
+      ga(name, params);
+      ga("cta_click", params);
+      ga("outbound_offer_click", params);
+      meta(isBook ? "Lead" : "Contact", { content_name: id, content_category: params.cta_location });
+    },
+    true
+  );
+
+  // Calculator: fire once per page view when a valid result is shown.
+  var results = document.getElementById("results");
+  if (results && document.getElementById("booked")) {
+    var fired = false;
+    var check = function () {
+      if (fired || results.hidden) return;
+      fired = true;
+      ga("calculator_used", { calculator_id: "no_show_cost_calculator", page_path: window.location.pathname });
+    };
+    ["booked", "show", "close", "deal", "target", "cpl"].forEach(function (fid) {
+      var el = document.getElementById(fid);
+      if (el) el.addEventListener("input", function () { setTimeout(check, 0); });
+    });
+    check();
+  }
+})();
