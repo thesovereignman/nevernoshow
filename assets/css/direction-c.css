@@ -1706,7 +1706,7 @@ section.close .card .btn { margin-top: auto; }
 }
 .pr-step-body { grid-area: body; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .pr-step-body strong { font-size: 17px; line-height: 1.25; font-weight: 600; color: #ffffff; letter-spacing: -0.005em; }
-.pr-step-body span { font-size: 15px; line-height: 1.45; color: #b7b7b1; }
+.pr-step-body span { font-size: 16px; line-height: 1.45; color: #b7b7b1; }
 .pr-status {
   grid-area: status;
   align-self: start;
