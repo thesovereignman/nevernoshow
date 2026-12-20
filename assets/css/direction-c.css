@@ -2619,3 +2619,37 @@ section.close .card .btn { margin-top: auto; }
   #fit .offer-v2-right { padding: 48px 44px 50px; display: flex; flex-direction: column; justify-content: center; }
   #fit .offer-v2-list li { font-size: 15.5px; }
 }
+
+/* ============================================================
+   BORDER AUDIT (Dec 20 2026): remove single-side accent stripes
+   ============================================================ */
+/* Fit: Good fit card, uniform emerald hairline */
+#fit .fit-v2-card-yes { border: 1px solid rgba(27, 224, 158, 0.35); }
+/* Offer: no top or left accent stripe */
+#fit .offer-v2-left { border-top: 0; border-left: 0; }
+@media (min-width: 1024px) {
+  #fit .offer-v2-left { border-left: 0; }
+}
+/* Compare: mobile NeverNoShow cells, no left stripe */
+.cmp-v2-nns { border-left: 0; }
+/* Compare: photo pair, uniform 1px border, no top accent bars */
+.cmp-visual-wait,
+.cmp-visual-live { border-top: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .cmp-visual-wait,
+  .cmp-visual-live { border-top-width: 1px; }
+  /* Compare: desktop header cell, no inset top stripe */
+  .cmp-v2-th-nns { box-shadow: none; }
+}
+/* Problem: punch line, no left accent bar */
+.pr-head .pr-punch { border-left: 0; padding-left: 0; }
+/* Comparison tables on SEO pages: no inset accent stripes */
+#compare .cmp-table thead th.col-home,
+#compare .cmp-table thead th.col-wait,
+.cmp-table thead th.col-nns,
+.cmp-table tbody td.col-nns { box-shadow: none; }
+/* Close cards on content pages: uniform 1px border, no top accent bars */
+section.close .card,
+section.close .card-book { border-top: 1px solid var(--line); }
+/* On the call: category tags, no bottom accent underline */
+[data-context="live"] .cat-tag { box-shadow: none; }
