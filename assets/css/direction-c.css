@@ -1665,3 +1665,115 @@ section.close .card .btn { margin-top: auto; }
 .plan-cta .btn-funnel { width: 100%; min-width: 0; }
 .plan-pay-note { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--body); text-align: center; }
 .rod-cta { margin-top: 22px; }
+
+/* ============================================================
+   PROBLEM CHAPTER REMAKE (mobile-first, Dec 19 2026)
+   ============================================================ */
+.pr-chapter { padding: 64px 0 72px; scroll-margin-top: 72px; }
+.pr-head .poster-h2 { margin-top: 12px; font-size: clamp(38px, 10.4vw, 46px); line-height: 0.98; }
+.pr-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
+.pr-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+.pr-panel { border-radius: 12px; padding: 20px 16px; min-width: 0; }
+.pr-old { background: var(--ink-soft); border: 1px solid var(--line-dark); border-top: 4px solid var(--accent-neutral, #8b95a3); }
+.pr-new { background: #ffffff; color: var(--ink); border-top: 4px solid var(--accent); display: flex; flex-direction: column; }
+.pr-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 14px; }
+.pr-tag { font-family: var(--font-mono); font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #c9ced6; }
+.pr-count { font-family: var(--font-mono); font-size: 12px; color: #9a9a94; }
+.pr-tag-live { display: inline-flex; align-items: center; gap: 8px; color: var(--deep-green); }
+.pr-tag-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--presence); }
+
+.pr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pr-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-areas: "num body status";
+  align-items: start;
+  column-gap: 12px;
+  padding: 14px 12px;
+  border-radius: 8px;
+  background: #161616;
+  border: 1px solid #2c2c2c;
+  border-left: 3px solid #5a5a56;
+}
+.pr-step:nth-child(n+2) { border-left-color: #8b95a3; }
+.pr-num {
+  grid-area: num;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 6px;
+  font-family: var(--font-mono); font-weight: 600; font-size: 13px;
+  background: #2a2a2a; color: #e4e4de;
+}
+.pr-step-body { grid-area: body; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pr-step-body strong { font-size: 17px; line-height: 1.25; font-weight: 600; color: #ffffff; letter-spacing: -0.005em; }
+.pr-step-body span { font-size: 15px; line-height: 1.45; color: #b7b7b1; }
+.pr-status {
+  grid-area: status;
+  align-self: start;
+  font-family: var(--font-mono); font-weight: 600; font-size: 11px; line-height: 1;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  padding: 6px 8px; border-radius: 4px;
+  background: #262626; color: #d6d6d0; border: 1px solid #3a3a3a;
+}
+.pr-step:nth-child(n+2) .pr-status { background: #2b2f34; color: #e3e7ec; border-color: #4a5159; }
+
+.pr-copy p { margin: 0 0 12px; font-size: 17px; line-height: 1.55; color: #d0d0ca; }
+.pr-copy p:last-child { margin-bottom: 0; }
+.pr-copy .pr-truth { margin-top: 18px; font-size: 20px; line-height: 1.35; font-weight: 600; color: #ffffff; padding-left: 16px; box-shadow: inset 4px 0 0 var(--accent); }
+
+.pr-steps-new .pr-step { background: var(--cream); border-color: var(--stone); border-left-color: var(--stone); }
+.pr-steps-new .pr-num { background: #ffffff; color: var(--ink); border: 1px solid var(--stone); }
+.pr-steps-new .pr-step-body strong { color: var(--ink); }
+.pr-steps-new .pr-step-body span { color: var(--body); }
+.pr-steps-new .pr-step-live { background: var(--deep-green); border-color: var(--deep-green); border-left-color: var(--accent); }
+.pr-steps-new .pr-step-live .pr-num { background: var(--accent); color: var(--deep-green); border-color: var(--accent); }
+.pr-steps-new .pr-step-live .pr-step-body strong { color: #ffffff; }
+.pr-steps-new .pr-step-live .pr-step-body span { color: #cfe6e2; }
+.pr-status-live { background: var(--accent) !important; color: var(--deep-green) !important; border-color: var(--accent) !important; }
+
+.pr-cta { margin-top: 16px; width: 100%; min-height: 64px; transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease; }
+.pr-cta:focus-visible { outline: 3px solid var(--deep-green); outline-offset: 3px; }
+
+@media (max-width: 359px) {
+  .pr-step { grid-template-columns: 32px minmax(0, 1fr); grid-template-areas: "num body" "num status"; row-gap: 8px; }
+  .pr-status { justify-self: start; }
+  .pr-panel { padding: 16px 12px; }
+}
+
+@media (min-width: 769px) {
+  .pr-chapter { padding: 96px 0; }
+  .pr-head .poster-h2 { font-size: clamp(46px, 5.4vw, 68px); max-width: 1040px; }
+}
+
+@media (min-width: 1024px) {
+  .pr-chapter { padding: 104px 0; }
+  .pr-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; margin-top: 40px; align-items: stretch; }
+  .pr-panel { padding: 24px; }
+  .pr-side { gap: 24px; }
+  .pr-new { flex: 1 1 auto; }
+  .pr-cta { margin-top: auto; }
+  .pr-new .pr-steps { margin-bottom: 20px; }
+  .pr-step { padding: 16px; }
+}
+
+
+/* Problem remake: Refero-grounded refinements.
+   Inngest before/after split (copy left, framed comparison right), Handshake vertical numbered steps,
+   Homeroom small "The problem" label + big headline, Reevo Direction C black chapter + mono labels. */
+@media (max-width: 519px) {
+  .pr-step { grid-template-columns: 32px minmax(0, 1fr); grid-template-areas: "num body" "num status"; row-gap: 8px; }
+  .pr-status { justify-self: start; }
+}
+@media (max-width: 1023px) {
+  .pr-old { order: -1; }
+}
+@media (min-width: 1024px) {
+  .pr-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .pr-panel { border-radius: 8px; }
+  .pr-step { border-radius: 6px; }
+}
+
+@media (min-width: 1024px) {
+  .pr-chapter { padding: 80px 0; }
+  .pr-layout { align-items: start; }
+}
