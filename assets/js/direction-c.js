@@ -1,66 +1,131 @@
 (function () {
-  // 1. Pacific-time live hours CTA swap (9am to 6pm America/Los_Angeles)
-  var isLive = true;
-  try {
-    var hour = Number(
-      new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Los_Angeles",
-        hour: "numeric",
-        hourCycle: "h23"
-      }).format(new Date())
-    );
-    isLive = hour >= 9 && hour < 18;
-  } catch (e) {
-    isLive = true;
+  // 1. Live vs booking CTA state.
+  //    Source of truth: the NeverNoShow live-link API on this site (/api/live-link),
+  //    which reads real rep availability from the NeverNoShow live call funnel.
+  //    Fallback when that API is unreachable: Pacific-time live hours (9am to 6pm).
+  var body = document.body;
+
+  function ptHoursLive() {
+    try {
+      var hour = Number(
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          hourCycle: "h23"
+        }).format(new Date())
+      );
+      return hour >= 9 && hour < 18;
+    } catch (e) {
+      return true;
+    }
   }
 
-  // Preview QA override: ?hours=after forces the after-hours state, ?hours=live forces live hours.
+  // Preview QA override: ?hours=after forces the booking state, ?hours=live forces live.
+  var forced = null;
   try {
-    var forced = new URLSearchParams(window.location.search).get("hours");
-    if (forced === "after") isLive = false;
-    else if (forced === "live") isLive = true;
+    var f = new URLSearchParams(window.location.search).get("hours");
+    if (f === "after" || f === "live") forced = f;
   } catch (e) {}
 
-  // Hours state on <body>. The emerald brand accent and the green-orb logo
-  // and favicon stay the same in live hours and after hours.
-  var body = document.body;
-  body.classList.toggle("hours-live", isLive);
-  body.classList.toggle("hours-after", !isLive);
-  body.setAttribute("data-hours", isLive ? "live" : "after");
+  // The link the API confirmed (same funnel link the buttons already carry).
+  var apiLink = null;
 
-  var liveCtas = document.querySelectorAll("[data-live-cta]");
-  liveCtas.forEach(function (el) {
-    // Funnel-style buttons keep their label and subline in child spans.
-    var label = el.querySelector(".cta-label") || el;
-    var sub = el.querySelector(".cta-sub-text");
-    var videoIco = el.querySelector(".cta-sub .cta-ico:not(.cta-ico-book)");
-    var bookIco = el.querySelector(".cta-sub .cta-ico-book");
-    if (isLive) {
-      label.textContent = "Start a live call";
-      if (sub) sub.textContent = "Live in seconds, with a real person";
-      if (videoIco) videoIco.removeAttribute("hidden");
-      if (bookIco) bookIco.setAttribute("hidden", "");
-    } else {
-      label.textContent = "Book a time";
-      if (sub) sub.textContent = "Live calls 9am to 6pm PT";
-      if (videoIco) videoIco.setAttribute("hidden", "");
-      if (bookIco) bookIco.removeAttribute("hidden");
-      if (el.href && el.href.indexOf("_talk_now") !== -1) {
-        el.href = el.href.replace("_talk_now", "_book_time");
+  function applyState(isLive, source) {
+    if (forced === "after") isLive = false;
+    else if (forced === "live") isLive = true;
+
+    // Hours state on <body>. The emerald brand accent and the green-orb logo
+    // and favicon stay the same in live hours and after hours.
+    body.classList.toggle("hours-live", isLive);
+    body.classList.toggle("hours-after", !isLive);
+    body.setAttribute("data-hours", isLive ? "live" : "after");
+    body.setAttribute("data-live-source", source);
+
+    var liveCtas = document.querySelectorAll("[data-live-cta]");
+    liveCtas.forEach(function (el) {
+      // Funnel-style buttons keep their label and subline in child spans.
+      var label = el.querySelector(".cta-label") || el;
+      var sub = el.querySelector(".cta-sub-text");
+      var videoIco = el.querySelector(".cta-sub .cta-ico:not(.cta-ico-book)");
+      var bookIco = el.querySelector(".cta-sub .cta-ico-book");
+      if (!el.hasAttribute("data-utm-content")) {
+        try {
+          el.setAttribute("data-utm-content", new URL(el.href, window.location.href).searchParams.get("utm_content") || "");
+        } catch (e) {}
+      }
+      var baseContent = el.getAttribute("data-utm-content") || "";
+      if (isLive) {
+        label.textContent = "Start a live call";
+        if (sub) sub.textContent = "Live in seconds, with a real person";
+        if (videoIco) videoIco.removeAttribute("hidden");
+        if (bookIco) bookIco.setAttribute("hidden", "");
+      } else {
+        label.textContent = "Book a time";
+        if (sub) sub.textContent = "Live calls 9am to 6pm PT";
+        if (videoIco) videoIco.setAttribute("hidden", "");
+        if (bookIco) bookIco.removeAttribute("hidden");
+      }
+      // Keep each button on its own attributed funnel link; only swap the
+      // utm_content suffix so booking clicks stay labeled as booking.
+      try {
+        var u = new URL(el.href, window.location.href);
+        if (apiLink && u.hostname === "go.nevernoshow.com") {
+          var target = new URL(apiLink);
+          u.protocol = target.protocol;
+          u.hostname = target.hostname;
+          u.pathname = target.pathname;
+          if (!u.searchParams.get("team")) u.searchParams.set("team", target.searchParams.get("team"));
+        }
+        if (baseContent) {
+          var content = baseContent;
+          if (isLive) content = baseContent.replace("_book_time", "_talk_now");
+          else content = baseContent.replace("_talk_now", "_book_time");
+          u.searchParams.set("utm_content", content);
+        }
+        el.href = u.toString();
+      } catch (e) {}
+    });
+
+    var livePillText = document.querySelector("[data-live-pill-text]");
+    var liveDot = document.querySelector("[data-live-dot]");
+    if (livePillText) {
+      if (isLive) {
+        livePillText.textContent = "LIVE CALL ACTIVE";
+        if (liveDot) liveDot.classList.add("pulse");
+      } else {
+        livePillText.textContent = "LIVE CALLS 9AM TO 6PM PT";
+        if (liveDot) liveDot.classList.remove("pulse");
       }
     }
-  });
-
-  var livePillText = document.querySelector("[data-live-pill-text]");
-  var liveDot = document.querySelector("[data-live-dot]");
-  if (livePillText) {
-    if (isLive) {
-      livePillText.textContent = "LIVE CALL ACTIVE";
-    } else {
-      livePillText.textContent = "LIVE CALLS 9AM TO 6PM PT";
-      if (liveDot) liveDot.classList.remove("pulse");
-    }
   }
+
+  // First paint: Pacific-time hours, same as before. Then the API answer wins.
+  applyState(ptHoursLive(), "hours");
+
+  function askApi() {
+    if (!window.fetch) return;
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+    fetch("/api/live-link", {
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || d.ok !== true || typeof d.live !== "boolean") return;
+        if (typeof d.link === "string" && /^https:\/\/go\.nevernoshow\.com\/start\/f\/live-call-system\?/.test(d.link)) {
+          apiLink = d.link;
+        }
+        applyState(d.live, "api");
+      })
+      .catch(function () {
+        // API unreachable: keep the Pacific-time hours state and the direct funnel link.
+      })
+      .then(function () { if (timer) clearTimeout(timer); });
+  }
+  askApi();
 
   // 2. Mobile navigation drawer
   var toggle = document.getElementById("nav-toggle");
