@@ -2071,3 +2071,22 @@ section.close .card .btn { margin-top: auto; }
   .pr-head .pr-punch { margin-top: 18px; font-size: 24px; }
 }
 
+
+
+/* ============================================================
+   PROBLEM v7: 14-step usual-way funnel, compact bars (Dec 20 2026)
+   ============================================================ */
+.pr-funnel { gap: 5px; }
+.pr-funnel li {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+@media (max-width: 359px) {
+  .pr-funnel li { font-size: 15px; padding: 5px 6px; }
+}
+@media (min-width: 1024px) {
+  .pr-funnel { gap: 6px; }
+  .pr-funnel li { min-height: 38px; padding: 6px 12px; font-size: 17px; }
+}
