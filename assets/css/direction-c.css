@@ -1987,3 +1987,87 @@ section.close .card .btn { margin-top: auto; }
   .pl-cta { margin-top: 36px; }
 }
 
+
+/* ============================================================
+   MOBILE v6: compact header CTA beside the hamburger, sticky bar
+   hidden until the visitor scrolls past the first in-page CTA (Dec 19 2026)
+   ============================================================ */
+@media (max-width: 768px) {
+  .site-nav .wrap { gap: 8px; }
+  .nav-actions { gap: 8px; margin-left: auto; }
+  .nav-actions .btn-nav.btn-funnel-compact {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-actions .btn-nav.btn-funnel-compact .cta-ico { display: none; }
+  .nav-actions .btn-nav.btn-funnel-compact .cta-label { font-size: 14px; white-space: nowrap; }
+
+  .sticky-bar {
+    transform: translateY(110%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.24s ease, opacity 0.2s ease, visibility 0s linear 0.24s;
+  }
+  .sticky-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.24s ease, opacity 0.2s ease, visibility 0s linear 0s;
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .sticky-bar, .sticky-bar.is-visible { transition: none; }
+}
+/* Narrow phones: logo mark only, so logo + "Talk to a rep now" + menu fit one row */
+@media (max-width: 379px) {
+  .site-nav .wrap { padding-left: 12px; padding-right: 12px; }
+  .site-nav .brand-wordmark { display: none; }
+  .nav-actions .btn-nav.btn-funnel-compact { padding: 0 12px; }
+  .nav-actions .btn-nav.btn-funnel-compact .cta-label { font-size: 13px; }
+}
+
+
+/* ============================================================
+   PROBLEM v6: new headline and copy, eyebrow removed (Dec 19 2026)
+   ============================================================ */
+.pr-head .pr-title {
+  margin: 0;
+  font-size: clamp(40px, 11.6vw, 52px);
+  line-height: 0.94;
+  color: #ffffff;
+  text-wrap: balance;
+}
+.pr-title .pr-title-em { color: var(--accent); }
+.pr-head .pr-copy {
+  margin: 18px 0 0;
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #d4d4ce;
+}
+.pr-head .pr-punch {
+  margin: 14px 0 0;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--accent);
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #ffffff;
+}
+@media (max-width: 359px) {
+  .pr-head .pr-title { font-size: 38px; }
+  .pr-head .pr-copy { font-size: 16px; }
+  .pr-head .pr-punch { font-size: 18px; }
+}
+@media (min-width: 769px) {
+  .pr-head .pr-title { font-size: clamp(60px, 6.6vw, 92px); max-width: 1180px; }
+  .pr-head .pr-copy { margin-top: 24px; font-size: 20px; max-width: 720px; }
+  .pr-head .pr-punch { margin-top: 18px; font-size: 24px; }
+}
+
