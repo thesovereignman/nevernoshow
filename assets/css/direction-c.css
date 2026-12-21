@@ -2653,3 +2653,75 @@ section.close .card,
 section.close .card-book { border-top: 1px solid var(--line); }
 /* On the call: category tags, no bottom accent underline */
 [data-context="live"] .cat-tag { box-shadow: none; }
+
+/* ============================================================
+   SECONDARY CTA AS UNDERLINED TEXT LINK (.cta-link)
+   Paired with the primary "Talk to a rep now" pill in .cta-row
+   and .price-band-actions. Standalone .btn-secondary buttons are unchanged.
+   ============================================================ */
+.cta-row:has(.cta-link) { gap: 26px; }
+.price-band-actions:has(.cta-link) { gap: 26px; }
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 2px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #121212;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  text-decoration-color: currentColor;
+  white-space: nowrap;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.cta-link:hover { color: #042729; text-decoration-color: #0b7a55; }
+.cta-link:focus-visible { outline: 3px solid #0b7a55; outline-offset: 3px; border-radius: 2px; }
+.cta-link-dark,
+.cta-link-dark:visited { color: #ffffff; }
+.cta-link-dark:hover { color: #1be09e; text-decoration-color: #1be09e; }
+.chapter-close .cta-link-dark:focus-visible { outline-color: #ffffff; }
+.cta-link-arrow {
+  display: inline-block;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.cta-link:hover .cta-link-arrow { transform: translateY(2px); }
+
+@media (max-width: 768px) {
+  .cta-row:has(.cta-link) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .cta-row:has(.cta-link) .cta-link {
+    align-self: center;
+    width: auto;
+    margin-top: 4px;
+    min-height: 44px;
+    padding: 12px 8px;
+  }
+  .price-band-actions:has(.cta-link) { gap: 8px; }
+  .price-band-actions:has(.cta-link) .cta-link {
+    align-self: center;
+    width: auto;
+    margin-top: 4px;
+    padding: 12px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-link, .cta-link-arrow { transition: none; }
+  .cta-link:hover .cta-link-arrow { transform: none; }
+}
