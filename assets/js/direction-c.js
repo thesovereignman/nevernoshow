@@ -295,3 +295,75 @@
     update();
   })();
 })();
+
+// 5. Ad click params: carry fbclid, gclid, r_ad_id and fbc_id onto go.nevernoshow.com links.
+//    Params seen on any page are kept in sessionStorage so they survive internal
+//    page navigation on nevernoshow.com. Existing query params on the link are kept.
+(function () {
+  var KEYS = ["fbclid", "gclid", "r_ad_id", "fbc_id"];
+  var STORE = "nns_ad_click_params";
+  var found = {};
+
+  try {
+    var saved = JSON.parse(window.sessionStorage.getItem(STORE) || "{}") || {};
+    KEYS.forEach(function (k) {
+      if (typeof saved[k] === "string" && saved[k]) found[k] = saved[k];
+    });
+  } catch (e) {}
+  try {
+    var q = new URLSearchParams(window.location.search);
+    KEYS.forEach(function (k) {
+      var v = q.get(k);
+      if (v) found[k] = v;
+    });
+  } catch (e) {}
+  try {
+    if (Object.keys(found).length) window.sessionStorage.setItem(STORE, JSON.stringify(found));
+  } catch (e) {}
+
+  function hasAny() {
+    for (var i = 0; i < KEYS.length; i++) if (found[KEYS[i]]) return true;
+    return false;
+  }
+
+  function decorate(a) {
+    if (!hasAny() || !a) return;
+    try {
+      var url = new URL(a.href, window.location.href);
+      if (url.hostname !== "go.nevernoshow.com") return;
+      var changed = false;
+      KEYS.forEach(function (k) {
+        if (found[k] && url.searchParams.get(k) !== found[k]) {
+          url.searchParams.set(k, found[k]);
+          changed = true;
+        }
+      });
+      if (changed) a.href = url.toString();
+    } catch (e) {}
+  }
+
+  function decorateAll() {
+    if (!hasAny()) return;
+    var links = document.querySelectorAll('a[href*="go.nevernoshow.com"]');
+    for (var i = 0; i < links.length; i++) decorate(links[i]);
+  }
+
+  decorateAll();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorateAll);
+  window.addEventListener("load", decorateAll);
+  // The live-link check can rewrite CTA hrefs after load; re-apply shortly after.
+  setTimeout(decorateAll, 1500);
+  setTimeout(decorateAll, 6000);
+
+  // Last line of defense: decorate right before a click or tap navigates.
+  ["click", "auxclick", "contextmenu", "touchstart", "keydown"].forEach(function (type) {
+    document.addEventListener(
+      type,
+      function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+        if (a) decorate(a);
+      },
+      true
+    );
+  });
+})();
