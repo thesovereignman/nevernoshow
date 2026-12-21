@@ -1,30 +1,14 @@
 // NeverNoShow live-link check for the site's live call buttons.
 // Reads the public live availability of the NeverNoShow live call funnel
-// and only reports live: true when a human rep is free during stated
-// live hours (9am to 6pm Pacific). When only the after-hours AI rep is
-// answering (data.ai is truthy) or outside live hours, live is false so
-// the site shows the booking CTA instead of claiming a human rep is free.
+// (the same check the funnel page itself makes on load) and returns the
+// right link for the visitor. The funnel page then shows the live call
+// button when a rep is free and the booking form when nobody is.
 // Read-only GET; it never starts a call.
 
 var TEAM = "coolestcompanyevercom-llc";
 var FUNNEL = "live-call-system";
 var FUNNEL_URL = "https://go.nevernoshow.com/start/f/" + FUNNEL + "?team=" + TEAM;
 var STATUS_URL = "https://go.nevernoshow.com/api/live-entry?team=" + TEAM + "&funnel=" + FUNNEL;
-
-function inPacificLiveHours() {
-  try {
-    var hour = Number(
-      new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Los_Angeles",
-        hour: "numeric",
-        hourCycle: "h23"
-      }).format(new Date())
-    );
-    return hour >= 9 && hour < 18;
-  } catch (e) {
-    return false;
-  }
-}
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -38,9 +22,7 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  var humanFree = null;
-  var aiMode = null;
-  var inHours = inPacificLiveHours();
+  var live = null;
   var controller = typeof AbortController === "function" ? new AbortController() : null;
   var timer = controller ? setTimeout(function () { controller.abort(); }, 4000) : null;
   try {
@@ -51,24 +33,17 @@ module.exports = async function handler(req, res) {
     });
     if (upstream.ok) {
       var data = await upstream.json();
-      if (data && typeof data.ai === "string" && data.ai) aiMode = data.ai;
-      if (data && typeof data.free === "boolean") {
-        humanFree = data.free && !aiMode;
-      }
+      if (data && typeof data.free === "boolean") live = data.free;
     }
   } catch (e) {
-    humanFree = null;
+    live = null;
   } finally {
     if (timer) clearTimeout(timer);
   }
 
-  var live = humanFree === null ? null : Boolean(humanFree && inHours);
   var body = {
     ok: live !== null,
     live: live,
-    humanFree: humanFree,
-    aiMode: aiMode,
-    inHours: inHours,
     liveLink: FUNNEL_URL,
     link: FUNNEL_URL,
     mode: live === null ? "unknown" : live ? "live" : "book"
