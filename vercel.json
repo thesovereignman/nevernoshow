@@ -10,6 +10,16 @@
       ],
       "destination": "https://nevernoshow.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/compare/calendly-alternative",
+      "destination": "/compare/calendly",
+      "permanent": true
+    },
+    {
+      "source": "/compare/calendly-alternative/",
+      "destination": "/compare/calendly",
+      "permanent": true
     }
   ]
 }

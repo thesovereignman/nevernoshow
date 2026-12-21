@@ -1,7 +1,5 @@
-/* TODO: Replace YOUR_ADOBE_KIT_ID with your Adobe Fonts Web Project ID containing Industry (Bold 700) */
-@import url("https://use.typekit.net/YOUR_ADOBE_KIT_ID.css");
-
 :root {
+  color-scheme: only light;
   /* Direction C: The Sales Floor Poster Tokens */
   --canvas: #ffffff;
   --cream: #f2f2ea;
