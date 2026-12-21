@@ -18,6 +18,13 @@
   --accent-ink: #121212;
   --deep-green: #042729;
   --deep-green-line: #124346;
+  /* Sanzo Wada third color: Combination 278 (Cream Yellow #fdbf68, Olive Ocher #d6b43e,
+     Cossack Green #437742, Dusky Green #004f46). Cream Yellow is the ~10% editorial accent;
+     emerald #1be09e stays the primary CTA color. --wada-accent-ink is Cream Yellow darkened
+     in HSL (same hue and saturation) so small labels pass WCAG AA on white and stone. */
+  --wada-accent: #fdbf68;
+  --wada-accent-soft: #feeed9;
+  --wada-accent-ink: #945702;
   --presence: #00b37a;
 
   /* Category Markers (labels, 32px icon squares, and media stages only) */
@@ -2725,3 +2732,25 @@ section.close .card-book { border-top: 1px solid var(--line); }
   .cta-link, .cta-link-arrow { transition: none; }
   .cta-link:hover .cta-link-arrow { transform: none; }
 }
+
+/* ============================================================
+   SANZO WADA THIRD COLOR: Combination 278 Cream Yellow #fdbf68
+   Used with restraint (~10%): patchwork seams, editorial eyebrows,
+   step numbers, offer kicker, secondary link hover, text selection.
+   Emerald #1be09e remains the primary CTA color.
+   ============================================================ */
+.eyebrow { color: var(--wada-accent-ink); }
+.chapter-dark .eyebrow,
+.chapter-close .eyebrow,
+[data-context="urgent"] .eyebrow { color: var(--wada-accent); }
+.price-band-rod .eyebrow { color: var(--wada-accent); }
+#fit .offer-v2-kicker { color: var(--wada-accent-ink); }
+.pl-num { background: var(--wada-accent); color: var(--deep-green); }
+
+.cta-link:hover { color: #042729; text-decoration-color: var(--wada-accent-ink); text-decoration-thickness: 2.5px; }
+.cta-link:focus-visible { outline-color: var(--wada-accent-ink); }
+.cta-link-dark:hover,
+.cta-link-dark:focus-visible { color: #ffffff; text-decoration-color: var(--wada-accent); text-decoration-thickness: 2.5px; }
+.chapter-close .cta-link-dark:focus-visible { outline-color: var(--wada-accent); }
+
+::selection { background: var(--wada-accent); color: var(--deep-green); }
