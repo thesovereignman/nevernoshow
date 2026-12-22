@@ -11,7 +11,7 @@ NeverNoShow is for teams that sell on a conversation: home-services contractors 
 - Buyers install nothing. The call runs in the browser on phone or desktop.
 - Payments go into the seller's own Stripe account, on the call.
 - Calls are recorded with a transcript and coaching notes.
-- Price: Listed publicly at https://nevernoshow.com/pricing/. Scale is $197 a month plus usage. White Label is $497 a month plus usage. Both include unlimited seats and unlimited sub-accounts, month to month, cancel anytime. Reps on Demand is optional: $2.50 per minute plus 20% of the sale when our reps close and the lead pays on the call, or $2.50 per minute plus $50 when our reps book a call with your team and the lead shows.
+- Price: Listed publicly at https://nevernoshow.com/pricing/. Scale is $497 a month plus usage. White Label is $697 a month plus usage. Both include unlimited seats and unlimited sub-accounts, month to month, cancel anytime. Reps on Demand is optional: $2.50 per minute plus 20% of the sale when our reps close and the lead pays on the call, or $2.50 per minute plus $50 when our reps book a call with your team and the lead shows.
 - Contact: jason@coolestcompanyever.com
 
 ## Guides
@@ -35,8 +35,8 @@ NeverNoShow is for teams that sell on a conversation: home-services contractors 
 
 ## Pricing
 - [NeverNoShow pricing](https://nevernoshow.com/pricing/)
-- Scale: $197 a month plus usage. Unlimited seats, unlimited sub-accounts, month to month, cancel anytime.
-- White Label: $497 a month plus usage. The same software under your own brand: your name, logo, colors and domain. Unlimited seats, unlimited sub-accounts, month to month, cancel anytime.
+- Scale: $497 a month plus usage. Unlimited seats, unlimited sub-accounts, month to month, cancel anytime.
+- White Label: $697 a month plus usage. The same software under your own brand: your name, logo, colors and domain. Unlimited seats, unlimited sub-accounts, month to month, cancel anytime.
 - Reps on Demand, optional: our sales reps take your live calls when your team can't, and close the sale, or book them with you if they aren't ready. $2.50 per minute plus 20% of the sale when the lead pays on the call, straight into your Stripe, or $2.50 per minute plus $50 when our reps book a call with your team and the lead shows. Paid from your wallet, only for the calls our reps take.
 - Usage rates, pay as you go: video calls 5 cents per person per minute; video recording 2 cents per minute; texts (SMS) 2.5 cents; phone calls 3.5 cents per minute; emails 0.2 cents; phone numbers $1.15 per month; AI voice rep 19 cents per minute; AI video rep 24 cents per minute; leads 20 cents; website reads 15 cents; webinars 1 cent per viewer per minute.
 
@@ -52,7 +52,7 @@ NeverNoShow is for teams that sell on a conversation: home-services contractors 
 - Who takes the calls? The seller's own reps or setter. NeverNoShow does not replace the team.
 - What happens outside live hours? The buyer books a time and gets text and email reminders before the call.
 - Can the buyer pay on the call? Yes, into the seller's own Stripe account.
-- How much does it cost? Scale is $197 a month plus usage. White Label is $497 a month plus usage. Usage is pay as you go, for example video calls at 5 cents per person per minute. Reps on Demand is optional: $2.50 per minute plus 20% of the sale when our reps close and the lead pays on the call, or $2.50 per minute plus $50 when our reps book a call with your team and the lead shows. Full pricing: https://nevernoshow.com/pricing/
+- How much does it cost? Scale is $497 a month plus usage. White Label is $697 a month plus usage. Usage is pay as you go, for example video calls at 5 cents per person per minute. Reps on Demand is optional: $2.50 per minute plus 20% of the sale when our reps close and the lead pays on the call, or $2.50 per minute plus $50 when our reps book a call with your team and the lead shows. Full pricing: https://nevernoshow.com/pricing/
 
 ## Company
 - Operated by coolestcompanyever.com LLC.

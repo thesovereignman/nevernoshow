@@ -1,0 +1,72 @@
+/* Unified NeverNoShow chrome for every page on 3.nevernoshow.com.
+   Matches the refreshed 3-section homepage header, drawer, patchwork divider and compact footer. */
+
+body.nns3s-chrome .site-nav{position:sticky;top:0;z-index:50;height:64px;background:#ffffff;border-bottom:1px solid #e7e7de;display:flex;align-items:center}
+body.nns3s-chrome .site-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+body.nns3s-chrome .site-nav .brand{display:inline-flex;align-items:center;gap:11px;min-height:44px;flex-shrink:0;text-decoration:none;color:#121212}
+body.nns3s-chrome .site-nav .brand-icon{width:34px;height:37px}
+body.nns3s-chrome .site-nav .brand-wordmark{display:inline;font-family:"industry","Saira",system-ui,sans-serif;font-weight:700;font-size:23px;line-height:1;letter-spacing:-0.01em;color:#121212}
+body.nns3s-chrome .site-nav .nav-links{display:flex;align-items:center;gap:32px;margin-left:auto;margin-right:8px}
+body.nns3s-chrome .site-nav .nav-links a{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#3c3c3c;min-height:44px;display:inline-flex;align-items:center;padding:0 2px;text-decoration:none}
+body.nns3s-chrome .site-nav .nav-links a:hover{color:#121212}
+body.nns3s-chrome .site-nav .nav-actions{display:flex;align-items:center;gap:8px;margin-left:0}
+body.nns3s-chrome .site-nav .btn-pill.btn-nav{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:#1be09e;color:#121212;font-weight:700;font-size:15px;line-height:1;white-space:nowrap;text-decoration:none;border:0;box-shadow:none}
+body.nns3s-chrome .site-nav .btn-pill.btn-nav:hover{background:#16c78c}
+body.nns3s-chrome .site-nav .nav-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:transparent;border:1.5px solid #e7e7de;border-radius:8px;padding:0;cursor:pointer}
+body.nns3s-chrome .site-nav .nav-toggle span,body.nns3s-chrome .site-nav .nav-toggle span::before,body.nns3s-chrome .site-nav .nav-toggle span::after{display:block;width:18px;height:2px;background:#121212;position:relative}
+body.nns3s-chrome .site-nav .nav-toggle span::before,body.nns3s-chrome .site-nav .nav-toggle span::after{content:"";position:absolute;left:0}
+body.nns3s-chrome .site-nav .nav-toggle span::before{top:-6px}
+body.nns3s-chrome .site-nav .nav-toggle span::after{top:6px}
+body.nns3s-chrome .site-nav a:focus-visible,body.nns3s-chrome .site-nav button:focus-visible{outline:3px solid #121212;outline-offset:3px}
+
+body.nns3s-chrome .mobile-drawer{display:none;position:absolute;top:100%;left:0;right:0;background:#ffffff;border-bottom:1px solid #e7e7de;padding:6px 16px 12px;flex-direction:column;gap:0;z-index:49}
+body.nns3s-chrome .mobile-drawer.open{display:flex}
+body.nns3s-chrome .mobile-drawer a{display:flex;align-items:center;min-height:48px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#3c3c3c;border-bottom:1px solid #e7e7de;text-decoration:none}
+body.nns3s-chrome .mobile-drawer a:last-child{border-bottom:0}
+
+/* Patchwork divider directly above the footer */
+body.nns3s-chrome .patchwork-seam.nns3s-foot-seam{width:100%;height:48px;display:grid;grid-template-columns:repeat(32,1fr);grid-template-rows:repeat(2,24px);overflow:hidden}
+
+/* Compact footer */
+body.nns3s-chrome .site-footer{background:#121212;color:#d8d8d2;padding:32px 0 28px}
+body.nns3s-chrome .site-footer .footer-row{display:flex;align-items:center;justify-content:space-between;gap:32px}
+body.nns3s-chrome .site-footer .brand{display:inline-flex;align-items:center;gap:11px;min-height:44px;text-decoration:none}
+body.nns3s-chrome .site-footer .brand-icon{width:34px;height:37px}
+body.nns3s-chrome .site-footer .brand-wordmark{display:inline;font-family:"industry","Saira",system-ui,sans-serif;font-weight:700;font-size:23px;line-height:1;color:#ffffff}
+body.nns3s-chrome .site-footer .footer-links{display:flex;align-items:center;gap:28px;flex-wrap:wrap;row-gap:0}
+body.nns3s-chrome .site-footer .footer-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px;font-size:14px;color:#d8d8d2;text-decoration:none}
+body.nns3s-chrome .site-footer .footer-links a:hover{color:#ffffff;text-decoration:underline}
+body.nns3s-chrome .site-footer .footer-bottom{margin-top:18px;padding-top:18px;border-top:1px solid #2c2c2c;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#92918f}
+body.nns3s-chrome .sticky-bar{display:none !important}
+
+@media (max-width:900px){
+  body.nns3s-chrome .site-nav{height:56px}
+  body.nns3s-chrome .site-nav .brand-icon{width:30px;height:33px}
+  body.nns3s-chrome .site-nav .brand-wordmark{display:none}
+  body.nns3s-chrome .site-nav .brand{min-width:44px;justify-content:center;gap:0}
+  body.nns3s-chrome .site-nav .nav-links{display:none}
+  body.nns3s-chrome .site-nav .nav-toggle{display:inline-flex}
+  body.nns3s-chrome .site-nav .wrap{gap:8px}
+  body.nns3s-chrome .site-nav .nav-actions{margin-left:auto}
+  body.nns3s-chrome .site-nav .btn-pill.btn-nav{display:inline-flex;padding:0 13px;font-size:14px}
+  body.nns3s-chrome{padding-bottom:0}
+  body.nns3s-chrome .patchwork-seam.nns3s-foot-seam{height:32px;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(2,16px)}
+  body.nns3s-chrome .patchwork-seam.nns3s-foot-seam span:nth-child(n+33){display:none}
+  body.nns3s-chrome .site-footer{padding:18px 0 14px}
+  body.nns3s-chrome .site-footer .footer-row{flex-direction:column;align-items:flex-start;gap:8px}
+  body.nns3s-chrome .site-footer .footer-links{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 12px;width:100%}
+  body.nns3s-chrome .site-footer .footer-bottom{margin-top:8px;padding-top:14px;font-size:12px}
+}
+@media (max-width:379px){
+  body.nns3s-chrome .site-nav .wrap{padding-left:12px;padding-right:12px}
+  body.nns3s-chrome .site-nav .btn-pill.btn-nav{padding:0 11px;font-size:13px}
+  body.nns3s-chrome .site-footer .footer-links{grid-template-columns:repeat(3,auto)}
+}
+
+/* Single-side accent bars on older sibling sections: removed for the refreshed system */
+.pr-head .pr-punch{border-left:0;padding-left:0}
+.cmp-v2-nns{border-left:0}
+#fit .fit-v2-card-yes{border-left-width:1px}
+
+/* Mobile drawer: anchor under the sticky header (absolute + top:100% resolved against the page, pushing it below the fold) */
+body.nns3s-chrome .mobile-drawer.open{position:fixed;top:56px;left:0;right:0}
