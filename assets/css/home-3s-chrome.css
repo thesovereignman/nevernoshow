@@ -45,7 +45,8 @@
   .h3s-chrome .wrap,.h3s-nav .wrap,.h3s-close .wrap,.h3s-footer .wrap{padding-left:16px;padding-right:16px}
   .h3s-nav{height:56px}
   .h3s-nav .brand-icon{width:30px;height:33px}
-  .h3s-nav .brand-wordmark{font-size:20px}
+  .h3s-nav .brand-wordmark{display:none}
+  .h3s-nav .brand{min-width:44px;justify-content:center;gap:0}
   .h3s-nav .nav-links{display:none}
   .h3s-nav .nav-toggle{display:inline-flex}
   .h3s-nav .wrap{gap:8px}

@@ -100,7 +100,7 @@
   }
 
   // First paint: Pacific-time hours, same as before. Then the API answer wins.
-  applyState(ptHoursLive(), "hours");
+  applyState(true, "default");
 
   function askApi() {
     if (!window.fetch) return;
@@ -366,4 +366,98 @@
       true
     );
   });
+
+  // 5. Live Rep Popup Modal for Talk to a rep now CTAs
+  (function () {
+    var modalEl = null;
+    var iframeEl = null;
+    var extLinkEl = null;
+    var lastFocus = null;
+
+    function injectStyles() {
+      if (document.getElementById("nns-rep-modal-css")) return;
+      var s = document.createElement("style");
+      s.id = "nns-rep-modal-css";
+      s.textContent =
+        ".nns-modal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(18,18,18,0.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}" +
+        ".nns-modal-backdrop.open{display:flex}" +
+        ".nns-modal-dialog{position:relative;width:min(960px,100%);height:min(760px,calc(100dvh - 32px));background:#0b1414;border:1px solid rgba(27,224,158,0.28);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,0.55)}" +
+        ".nns-modal-bar{flex:0 0 52px;background:#042729;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 0 18px;border-bottom:1px solid rgba(255,255,255,0.12)}" +
+        ".nns-modal-title{display:inline-flex;align-items:center;gap:10px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:-0.01em;color:#ffffff;min-width:0}" +
+        ".nns-modal-dot{width:9px;height:9px;border-radius:999px;background:#1be09e;box-shadow:0 0 0 4px rgba(27,224,158,0.22);flex-shrink:0}" +
+        ".nns-modal-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}" +
+        ".nns-modal-ext{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;color:#d8e6e4;text-decoration:underline;text-underline-offset:4px}" +
+        ".nns-modal-ext:hover{color:#ffffff}" +
+        ".nns-modal-close{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}" +
+        ".nns-modal-close:hover{background:rgba(255,255,255,0.12)}" +
+        ".nns-modal-close:focus-visible,.nns-modal-ext:focus-visible{outline:2px solid #1be09e;outline-offset:2px}" +
+        ".nns-modal-body{position:relative;flex:1 1 auto;background:#ffffff;overflow:hidden}" +
+        ".nns-modal-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#ffffff}" +
+        "@media (max-width:640px){.nns-modal-backdrop{padding:8px}.nns-modal-dialog{height:calc(100dvh - 16px);border-radius:12px}.nns-modal-ext{display:none}}";
+      document.head.appendChild(s);
+    }
+
+    function ensureModal() {
+      if (modalEl) return;
+      injectStyles();
+      modalEl = document.createElement("div");
+      modalEl.id = "nns-rep-modal";
+      modalEl.className = "nns-modal-backdrop";
+      modalEl.setAttribute("role", "dialog");
+      modalEl.setAttribute("aria-modal", "true");
+      modalEl.setAttribute("aria-label", "Talk to a NeverNoShow rep live");
+      modalEl.innerHTML =
+        '<div class="nns-modal-dialog">' +
+          '<div class="nns-modal-bar">' +
+            '<span class="nns-modal-title"><span class="nns-modal-dot" aria-hidden="true"></span>NeverNoShow Live Rep</span>' +
+            '<div class="nns-modal-actions">' +
+              '<a class="nns-modal-ext" href="#" target="_blank" rel="noopener noreferrer">Open in new tab</a>' +
+              '<button type="button" class="nns-modal-close" aria-label="Close live call window">&times;</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="nns-modal-body">' +
+            '<iframe class="nns-modal-frame" title="NeverNoShow live call room" allow="camera; microphone; autoplay; display-capture; fullscreen; clipboard-write" allowfullscreen></iframe>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modalEl);
+      iframeEl = modalEl.querySelector(".nns-modal-frame");
+      extLinkEl = modalEl.querySelector(".nns-modal-ext");
+      var closeBtn = modalEl.querySelector(".nns-modal-close");
+      closeBtn.addEventListener("click", closeModal);
+      modalEl.addEventListener("click", function (ev) {
+        if (ev.target === modalEl) closeModal();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && modalEl && modalEl.classList.contains("open")) closeModal();
+      });
+    }
+
+    function openModal(url) {
+      ensureModal();
+      lastFocus = document.activeElement;
+      if (extLinkEl) extLinkEl.href = url;
+      if (iframeEl) iframeEl.src = url;
+      modalEl.classList.add("open");
+      document.documentElement.style.overflow = "hidden";
+      var closeBtn = modalEl.querySelector(".nns-modal-close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (!modalEl) return;
+      modalEl.classList.remove("open");
+      document.documentElement.style.overflow = "";
+      if (iframeEl) iframeEl.src = "about:blank";
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+
+    document.addEventListener("click", function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var a = ev.target && ev.target.closest ? ev.target.closest("a[data-live-cta]") : null;
+      if (!a || !a.href) return;
+      ev.preventDefault();
+      openModal(a.href);
+    });
+  })();
+
 })();
