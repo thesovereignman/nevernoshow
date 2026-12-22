@@ -1,0 +1,107 @@
+/* NeverNoShow pricing refinement, 2026-12-21. Scoped overrides loaded after direction-c.css on /pricing/ only. */
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Hero: compact so the plan cards start high */
+.pricing-hero { padding: 56px 0 40px; }
+.pricing-hero .poster-h1 { max-width: none; font-size: clamp(64px, 6.6vw, 96px); line-height: 0.92; }
+.pricing-hero .lead-support { margin-top: 18px; font-size: 20px; }
+.pricing-hero .hours-note { margin-top: 16px; }
+
+/* Plan anchors: the three verified prices, straight under the hero copy */
+.plan-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.plan-jump-chip {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px;
+  min-width: 220px; min-height: 64px; padding: 10px 18px;
+  background: #ffffff; border: 2px solid var(--ink); border-radius: 10px;
+  color: var(--ink); text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.plan-jump-chip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.plan-jump-chip:focus-visible { outline: 3px solid #0b7a55; outline-offset: 3px; }
+.plan-jump-chip-feature { box-shadow: 4px 4px 0 var(--accent); }
+.plan-jump-chip-feature:hover { box-shadow: 6px 6px 0 var(--accent); }
+.plan-jump-chip-rod { background: var(--deep-green); border-color: var(--deep-green); color: #ffffff; }
+.plan-jump-chip-rod:hover { box-shadow: 4px 4px 0 var(--accent); }
+.plan-jump-name { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wada-accent-ink); }
+.plan-jump-chip-rod .plan-jump-name { color: var(--wada-accent); }
+.plan-jump-price { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-family: var(--font-display); font-size: 32px; line-height: 1; }
+.plan-jump-price span { font-family: var(--font-mono); font-size: 11px; white-space: nowrap; font-weight: 600; letter-spacing: 0.02em; color: var(--body); }
+.plan-jump-chip-rod .plan-jump-price { color: var(--accent); }
+.plan-jump-chip-rod .plan-jump-price span { color: #d8d8d2; }
+
+/* Plans */
+#plans { padding: 40px 0 88px; scroll-margin-top: 72px; }
+#white-label { scroll-margin-top: 88px; }
+.plans-note { margin: 0 0 24px; font-size: 17px; line-height: 1.5; font-weight: 500; color: var(--body); }
+.plan-grid { margin-top: 0; align-items: stretch; }
+.plan-card { padding: 32px 36px 32px; }
+.plan-name { margin: 0; }
+p.plan-name { font-size: 13px; line-height: 1.2; }
+.plan-amount { font-size: 80px; }
+.plan-list { flex: 0 0 auto; }
+.plan-cta { margin-top: auto; padding-top: 28px; }
+
+/* White Label: featured tier in Deep Green, emerald action, Cream Yellow label */
+.plan-card-feature { background: var(--deep-green); border-color: var(--deep-green); box-shadow: 6px 6px 0 var(--accent); color: #ffffff; }
+.plan-card-feature .plan-name { color: var(--wada-accent); }
+.plan-card-feature .plan-amount { color: #ffffff; }
+.plan-card-feature .plan-per { color: #d8d8d2; }
+.plan-card-feature .plan-desc { color: #e7e7de; }
+.plan-card-feature .plan-list { border-top-color: var(--deep-green-line); }
+.plan-card-feature .plan-list li { color: #ffffff; }
+.plan-card-feature .plan-check { color: var(--accent); }
+.plan-card-feature .plan-pay-note { color: #c9d6d6; }
+
+/* Rep on Demand */
+#rep-on-demand { padding: 88px 0; scroll-margin-top: 72px; }
+
+/* Usage: two clean rate columns, no empty cell */
+#usage { padding: 88px 0; }
+.usage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.usage-item:nth-child(6n+4), .usage-item:nth-child(6n+5), .usage-item:nth-child(6n+6) { background: #ffffff; }
+.usage-item:nth-child(4n+3), .usage-item:nth-child(4n+4) { background: var(--cream); }
+
+/* FAQ: heading left, questions right on desktop */
+#faq { padding: 88px 0; }
+.faq-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.faq-layout .pricing-faq { margin-top: 0; max-width: none; }
+
+/* Footer tap targets */
+.site-footer .footer-col a { min-height: 44px; }
+.site-footer .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+.site-footer .footer-brand .brand { min-height: 44px; }
+
+@media (max-width: 1024px) {
+  .faq-layout { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 768px) {
+  .pricing-hero { padding: 28px 0 28px; }
+  .pricing-hero .poster-h1 { font-size: 46px; line-height: 0.94; }
+  .pricing-hero .lead-support { margin-top: 14px; font-size: 17px; }
+  .plan-jump { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+  .plan-jump-chip { min-width: 0; min-height: 60px; padding: 9px 12px; }
+  .plan-jump-chip-rod { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+  .plan-jump-price { font-size: 28px; }
+  .pricing-hero .hours-note { margin-top: 14px; }
+
+  #plans { padding: 24px 0 56px; scroll-margin-top: 60px; }
+  #white-label { scroll-margin-top: 72px; }
+  .plans-note { margin-bottom: 16px; font-size: 15px; }
+  .plan-card { padding: 24px 20px 24px; }
+  .plan-amount { font-size: 64px; }
+  .plan-cta { padding-top: 22px; }
+
+  #rep-on-demand, #usage, #faq { padding: 56px 0; }
+  #rep-on-demand { scroll-margin-top: 60px; }
+  .usage-grid { grid-template-columns: 1fr; }
+  .usage-item { padding: 16px 16px; }
+
+  .site-footer { padding-top: 40px; padding-bottom: 32px; }
+}
+
+/* Last usage row: let the final rate span the row on desktop and tablet so no empty cell shows */
+@media (min-width: 769px) {
+  .usage-item:last-child:nth-child(odd) { grid-column: span 2; }
+}
