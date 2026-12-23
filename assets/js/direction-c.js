@@ -155,7 +155,7 @@
       v.controls = true;
       v.autoplay = true;
       v.playsInline = true;
-      v.poster = "/assets/hero/closer-live-call.webp";
+      v.poster = "/assets/vsl/nevernoshow-vsl-poster.webp";
       heroMedia.innerHTML = "";
       heroMedia.appendChild(v);
       if (v.play) v.play().catch(function () {});

@@ -312,6 +312,21 @@ body.hero-dark .hero .flora-slot{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 24
 
 /* Mobile drawer anchored under the sticky header */
 .mobile-drawer.open{position:fixed;top:var(--nav-h);left:0;right:0}
+/* Centered hero: copy centered, single agreement illustration below the CTA */
+.hero .wrap{display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
+.hero-copy{align-items:center;width:100%}
+.hero h1{text-align:center}
+.hero .lead{max-width:620px;margin-left:auto;margin-right:auto;text-align:center}
+.hero .cta-row{justify-content:center}
+.hero .hours-note{text-align:center}
+.hero .slot-a{width:100%;max-width:860px;margin:0 auto;justify-self:center}
+@media (min-width:901px){
+  .hero{padding:56px 0 64px}
+}
+@media (max-width:900px){
+  .hero .wrap{gap:24px}
+  .hero .slot-a{max-width:100%}
+}
 </style>
 </head>
 <body class="hours-live hero-dark">
@@ -451,6 +466,6 @@ body.hero-dark .hero .flora-slot{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 24
     </div>
   </div>
 </footer>
-<script src="/assets/js/direction-c.js?v=20261222a" defer></script>
+<script src="/assets/js/direction-c.js?v=20261222c" defer></script>
 </body>
 </html>
