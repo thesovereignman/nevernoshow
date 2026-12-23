@@ -308,6 +308,27 @@ h3{font-size:24px;line-height:1.18;font-weight:700;letter-spacing:-0.015em;text-
   .hero .wrap{gap:24px}
   .hero .slot-a{max-width:100%}
 }
+
+/* 49-second VSL trigger on the hero illustration + in-page VSL modal */
+.vsl-row{display:flex;justify-content:center;margin-top:-24px}
+.vsl-open{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(18,18,18,.88);color:#ffffff;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:-.005em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:background .15s ease}
+.vsl-open:hover{background:#121212}
+.vsl-open:focus-visible{outline:2px solid #1be09e;outline-offset:3px}
+.vsl-open-icon{width:32px;height:32px;border-radius:999px;background:#1be09e;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.vsl-open-icon::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #042729;margin-left:2px}
+@media (max-width:900px){.vsl-row{margin-top:-12px}}
+@media (max-width:600px){.vsl-open{min-height:44px;padding:0 14px 0 6px;font-size:13px;gap:8px}.vsl-open-icon{width:30px;height:30px}}
+.nns-vsl-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(18,18,18,.86);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.nns-vsl-backdrop.open{display:flex}
+.nns-vsl-dialog{position:relative;width:min(1120px,100%);max-height:calc(100dvh - 32px);background:#0b1414;border:1px solid rgba(27,224,158,.28);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,.55)}
+.nns-vsl-bar{flex:0 0 52px;background:#042729;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.nns-vsl-title{font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:-.01em;color:#ffffff}
+.nns-vsl-close{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#ffffff;font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.nns-vsl-close:hover{background:rgba(255,255,255,.12)}
+.nns-vsl-close:focus-visible{outline:2px solid #1be09e;outline-offset:2px}
+.nns-vsl-body{background:#000000;aspect-ratio:16/9;width:100%}
+.nns-vsl-body video{display:block;width:100%;height:100%;object-fit:contain;background:#000000}
+@media (max-width:640px){.nns-vsl-backdrop{padding:8px}.nns-vsl-dialog{border-radius:12px}}
 </style>
 </head>
 <body class="hours-live">
@@ -349,6 +370,9 @@ h3{font-size:24px;line-height:1.18;font-weight:700;letter-spacing:-0.015em;text-
     <figure class="flora-slot slot-a">
       <img class="slot-img" src="/assets/home-3s/slot-a-agreement.webp" width="1200" height="720" alt="Agreement screen in the live call room: the buyer sees the agreement beside the rep and lead video, with signed and paid status on the call." fetchpriority="high">
     </figure>
+    <div class="vsl-row">
+    <button type="button" class="vsl-open" id="watch-vsl" aria-haspopup="dialog" aria-controls="nns-vsl-modal"><span class="vsl-open-icon" aria-hidden="true"></span><span>Watch 49-second walkthrough</span></button>
+    </div>
   </div>
 </header>
 
@@ -448,5 +472,58 @@ h3{font-size:24px;line-height:1.18;font-weight:700;letter-spacing:-0.015em;text-
   </div>
 </footer>
 <script src="/assets/js/direction-c.js?v=20261222d" defer></script>
+<div class="nns-vsl-backdrop" id="nns-vsl-modal" role="dialog" aria-modal="true" aria-labelledby="nns-vsl-title" hidden>
+  <div class="nns-vsl-dialog">
+    <div class="nns-vsl-bar">
+      <span class="nns-vsl-title" id="nns-vsl-title">NeverNoShow 49-second walkthrough</span>
+      <button type="button" class="nns-vsl-close" aria-label="Close walkthrough video">&times;</button>
+    </div>
+    <div class="nns-vsl-body">
+      <video id="nns-vsl-video" controls playsinline preload="none" poster="/assets/vsl/nevernoshow-vsl-poster.webp?v=20261222e">
+        <source src="/assets/vsl/nevernoshow-vsl.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById("nns-vsl-modal");
+  var btn = document.getElementById("watch-vsl");
+  if (!modal || !btn) return;
+  var video = document.getElementById("nns-vsl-video");
+  var closeBtn = modal.querySelector(".nns-vsl-close");
+  var lastFocus = null;
+  function openVsl() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    modal.classList.add("open");
+    document.documentElement.style.overflow = "hidden";
+    closeBtn.focus();
+    try { video.currentTime = 0; } catch (e) {}
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function closeVsl() {
+    if (!modal.classList.contains("open")) return;
+    video.pause();
+    modal.classList.remove("open");
+    modal.hidden = true;
+    document.documentElement.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  btn.addEventListener("click", openVsl);
+  closeBtn.addEventListener("click", closeVsl);
+  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeVsl(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeVsl();
+    if (ev.key === "Tab" && modal.classList.contains("open")) {
+      var f = [closeBtn, video];
+      var i = f.indexOf(document.activeElement);
+      ev.preventDefault();
+      f[(i + (ev.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+})();
+</script>
 </body>
 </html>
