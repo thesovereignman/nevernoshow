@@ -37,12 +37,20 @@
 <meta name="twitter:image:alt" content="Comparison: Calendly books a time, NeverNoShow starts a live video call on the click.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nevernoshow.com/#organization","name":"NeverNoShow","legalName":"coolestcompanyever.com LLC","url":"https://nevernoshow.com/","logo":"https://nevernoshow.com/favicon-512.png","email":"jason@coolestcompanyever.com","description":"NeverNoShow is a No-Appointment Sales system: a buyer taps once and a live video call opens with the seller's team in the browser, with the pitch, agreement and payment on the same call."},{"@type":"WebSite","@id":"https://nevernoshow.com/#website","url":"https://nevernoshow.com/","name":"NeverNoShow","publisher":{"@id":"https://nevernoshow.com/#organization"}},{"@type":"WebPage","@id":"https://nevernoshow.com/compare/calendly#webpage","url":"https://nevernoshow.com/compare/calendly","name":"NeverNoShow vs Calendly for Sales Calls","description":"Calendly books a time. NeverNoShow starts a live video call on the click, then books if no rep is free. A fair comparison.","inLanguage":"en","isPartOf":{"@id":"https://nevernoshow.com/#website"},"publisher":{"@id":"https://nevernoshow.com/#organization"},"breadcrumb":{"@id":"https://nevernoshow.com/compare/calendly#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nevernoshow.com/assets/seo/og-compare-calendly.png"}},{"@type":"FAQPage","@id":"https://nevernoshow.com/compare/calendly#faq","mainEntity":[{"@type":"Question","name":"Is NeverNoShow a Calendly replacement?","acceptedAnswer":{"@type":"Answer","text":"For sales calls started from ads and links, it can be. For general scheduling, no."}},{"@type":"Question","name":"Does Calendly send text reminders?","acceptedAnswer":{"@type":"Answer","text":"Yes, on its Professional, Standard, Standard Plus, Teams, Teams Plus and Enterprise plans, not during the trial (checked December 12, 2026)."}},{"@type":"Question","name":"Does NeverNoShow take payment?","acceptedAnswer":{"@type":"Answer","text":"Yes, through your own Stripe account, on the call."}},{"@type":"Question","name":"How much does NeverNoShow cost?","acceptedAnswer":{"@type":"Answer","text":"Scale is $497 a month plus usage. White Label is $697 a month plus usage. See pricing at https://nevernoshow.com/pricing/."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nevernoshow.com/"},{"@type":"ListItem","position":2,"name":"NeverNoShow vs Calendly","item":"https://nevernoshow.com/compare/calendly"}],"@id":"https://nevernoshow.com/compare/calendly#breadcrumb"}]}</script>
 <!-- NeverNoShow measurement: Google Analytics 4, Meta Pixel and Roaspy -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com'] } });
+  // Google Analytics loads on the live site only, never on previews or localhost.
+  if (/^(www\.)?nevernoshow\.com$/.test(location.hostname)) {
+    (function (d) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG';
+      d.head.appendChild(s);
+    })(document);
+    gtag('js', new Date());
+    gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com', 'app.nevernoshow.com'] } });
+  }
 </script>
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -167,7 +175,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/direction-c.js?v=20261222d" defer></script>
+<script src="/assets/js/direction-c.js?v=20261225a" defer></script>
 
 </body>
 </html>

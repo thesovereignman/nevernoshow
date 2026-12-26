@@ -35,12 +35,20 @@
 <meta name="twitter:image" content="https://nevernoshow.com/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nevernoshow.com/#organization","name":"NeverNoShow","legalName":"coolestcompanyever.com LLC","url":"https://nevernoshow.com/","logo":"https://nevernoshow.com/favicon-512.png","email":"jason@coolestcompanyever.com","description":"NeverNoShow is a No-Appointment Sales system: a buyer taps once and a live video call opens with the seller's team in the browser, with the pitch, agreement and payment on the same call."},{"@type":"WebSite","@id":"https://nevernoshow.com/#website","url":"https://nevernoshow.com/","name":"NeverNoShow","publisher":{"@id":"https://nevernoshow.com/#organization"}},{"@type":"WebPage","@id":"https://nevernoshow.com/features/instant-video-calls#webpage","url":"https://nevernoshow.com/features/instant-video-calls","name":"Instant Video Sales Calls From One Click | NeverNoShow","description":"Turn an ad click, email link or site button into a live video call with your rep. Runs in the browser. Nothing to install.","inLanguage":"en","isPartOf":{"@id":"https://nevernoshow.com/#website"},"publisher":{"@id":"https://nevernoshow.com/#organization"},"breadcrumb":{"@id":"https://nevernoshow.com/features/instant-video-calls#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nevernoshow.com/og.png"}},{"@type":"SoftwareApplication","@id":"https://nevernoshow.com/#app","name":"NeverNoShow Live Call System","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://nevernoshow.com/","publisher":{"@id":"https://nevernoshow.com/#organization"},"offers":{"@type":"Offer","url":"https://go.nevernoshow.com/start/f/live-call-system?team=coolestcompanyevercom-llc","description":"Scale is $497 a month plus usage. White Label is $697 a month plus usage. Full pricing and usage rates: https://nevernoshow.com/pricing/"}},{"@type":"FAQPage","@id":"https://nevernoshow.com/features/instant-video-calls#faq","mainEntity":[{"@type":"Question","name":"Does the buyer need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. It runs in the browser on a phone or a desktop."}},{"@type":"Question","name":"Can I put it in an ad?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get one link for ads, emails and site buttons."}},{"@type":"Question","name":"What if nobody is free?","acceptedAnswer":{"@type":"Answer","text":"The buyer books a time and gets text and email reminders."}},{"@type":"Question","name":"Can I see it live?","acceptedAnswer":{"@type":"Answer","text":"Yes. Press Talk to someone now. Live calls run every day 9am to 6pm Pacific. Outside those hours, book a time."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nevernoshow.com/"},{"@type":"ListItem","position":2,"name":"Instant video calls","item":"https://nevernoshow.com/features/instant-video-calls"}],"@id":"https://nevernoshow.com/features/instant-video-calls#breadcrumb"}]}</script>
 <!-- NeverNoShow measurement: Google Analytics 4, Meta Pixel and Roaspy -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com'] } });
+  // Google Analytics loads on the live site only, never on previews or localhost.
+  if (/^(www\.)?nevernoshow\.com$/.test(location.hostname)) {
+    (function (d) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG';
+      d.head.appendChild(s);
+    })(document);
+    gtag('js', new Date());
+    gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com', 'app.nevernoshow.com'] } });
+  }
 </script>
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -167,7 +175,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/direction-c.js?v=20261222d" defer></script>
+<script src="/assets/js/direction-c.js?v=20261225a" defer></script>
 
 </body>
 </html>

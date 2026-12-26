@@ -65,8 +65,8 @@
         if (videoIco) videoIco.setAttribute("hidden", "");
         if (bookIco) bookIco.removeAttribute("hidden");
       }
-      // Keep each button on its own attributed funnel link; only swap the
-      // utm_content suffix so booking clicks stay labeled as booking.
+      // Keep each button's own name on its funnel link as nns_cta, with the
+      // suffix swapped so booking clicks stay labeled as booking.
       try {
         var u = new URL(el.href, window.location.href);
         if (apiLink && u.hostname === "go.nevernoshow.com") {
@@ -80,7 +80,7 @@
           var content = baseContent;
           if (isLive) content = baseContent.replace("_book_time", "_talk_now");
           else content = baseContent.replace("_talk_now", "_book_time");
-          u.searchParams.set("utm_content", content);
+          u.searchParams.set("nns_cta", content);
         }
         el.href = u.toString();
       } catch (e) {}
@@ -179,7 +179,7 @@
   }
   function ctaId(a) {
     try {
-      var c = new URL(a.href, window.location.href).searchParams.get("utm_content");
+      var c = new URL(a.href, window.location.href).searchParams.get("nns_cta") || a.getAttribute("data-utm-content");
       if (c) return c;
     } catch (e) {}
     return a.id || "cta";
@@ -191,6 +191,36 @@
     if (a.closest("footer")) return "footer";
     return "body";
   }
+
+  // The visitor's last source, under our own names so it never overrides GA4's.
+  function withSource(params) {
+    try {
+      var last = window.nnsAttribution.get().last;
+      if (last.utm_source) params.nns_source = last.utm_source;
+      if (last.utm_medium) params.nns_medium = last.utm_medium;
+      if (last.utm_campaign) params.nns_campaign = last.utm_campaign;
+      if (last.utm_content) params.nns_content = last.utm_content;
+    } catch (e) {}
+    return params;
+  }
+
+  // Walkthrough video: once per page view, when playback really starts.
+  var vslPlayed = false;
+  document.addEventListener(
+    "playing",
+    function (ev) {
+      var v = ev.target;
+      if (vslPlayed || !v || v.tagName !== "VIDEO") return;
+      if (!/nevernoshow-vsl/.test(v.currentSrc || v.src || "")) return;
+      vslPlayed = true;
+      ga("vsl_play", withSource({
+        video_title: "NeverNoShow 49-second walkthrough",
+        video_location: v.closest("[role=dialog]") ? "modal" : "hero",
+        page_path: window.location.pathname
+      }));
+    },
+    true
+  );
 
   document.addEventListener(
     "click",
@@ -205,8 +235,7 @@
       var label = (a.textContent || "").trim();
       var isBook =
         /book/i.test(label) ||
-        /book_time/i.test(id) ||
-        /book_time/i.test(url.searchParams.get("utm_content") || "");
+        /book_time/i.test(id);
       var name = isBook ? "book_time_click" : "start_live_call_click";
       var params = {
         cta_id: id,
@@ -217,9 +246,7 @@
         page_path: window.location.pathname,
         transport_type: "beacon"
       };
-      ga(name, params);
-      ga("cta_click", params);
-      ga("outbound_offer_click", params);
+      ga(name, withSource(params));
       meta(isBook ? "Lead" : "Contact", { content_name: id, content_category: params.cta_location });
     },
     true
@@ -296,57 +323,139 @@
   })();
 })();
 
-// 5. Ad click params: carry fbclid, gclid, r_ad_id and fbc_id onto go.nevernoshow.com links.
-//    Params seen on any page are kept in sessionStorage so they survive internal
-//    page navigation on nevernoshow.com. Existing query params on the link are kept.
+// 5. Attribution: remember the first and last source that brought a visitor, and
+//    pass the last one onto go.nevernoshow.com, app.nevernoshow.com and Stripe links.
+//    Stored in localStorage and in the first-party cookie _nns_attr (shared across
+//    nevernoshow.com subdomains on the live site only). The CTA's own name travels
+//    as nns_cta, so utm_* always describe where the visitor really came from.
 (function () {
-  var KEYS = ["fbclid", "gclid", "r_ad_id", "fbc_id"];
-  var STORE = "nns_ad_click_params";
-  var found = {};
+  var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
+  var CLICKS = ["fbclid", "gclid", "gbraid", "wbraid", "ttclid", "msclkid", "r_ad_id", "fbc_id"];
+  var STORE = "nns_attr";
+  var COOKIE = "_nns_attr";
+  var MAX_AGE_DAYS = 90;
+  var host = window.location.hostname;
+  var isProd = host === "nevernoshow.com" || host === "www.nevernoshow.com";
 
+  function clip(v, n) { return String(v).slice(0, n); }
+  function isOwnHost(h) { return h === "nevernoshow.com" || /\.nevernoshow\.com$/.test(h); }
+
+  function readCookie() {
+    try {
+      var m = document.cookie.match(/(?:^|; )_nns_attr=([^;]*)/);
+      return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+    } catch (e) { return null; }
+  }
+  function readStore() {
+    try { return JSON.parse(window.localStorage.getItem(STORE) || "null"); } catch (e) { return null; }
+  }
+  function fresh(s) {
+    return s && s.first && s.last && Date.now() - (s.last.ts || 0) < MAX_AGE_DAYS * 864e5 ? s : null;
+  }
+
+  // What brought this page view, or null when it is an internal or direct view.
+  function currentTouch() {
+    var touch = {};
+    var found = false;
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var internal = isOwnHost((q.get("utm_source") || "").toLowerCase());
+      UTMS.forEach(function (k) {
+        var v = q.get(k);
+        if (v && !internal) { touch[k] = clip(v, 200); found = true; }
+      });
+      CLICKS.forEach(function (k) {
+        var v = q.get(k);
+        if (v) { touch[k] = clip(v, 500); found = true; }
+      });
+    } catch (e) {}
+    var ref = "";
+    try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
+    var external =
+      ref && !isOwnHost(ref) && ref !== "localhost" && !/^[\d.]+$/.test(ref) &&
+      !/\.vercel\.app$/.test(ref) && !/(^|\.)stripe\.com$/.test(ref);
+    if (!found && external) {
+      var search = ref.match(/^(?:www\.|search\.)?(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex)\./);
+      touch.utm_source = search ? search[1] : ref.replace(/^www\./, "");
+      touch.utm_medium = search ? "organic" : "referral";
+      found = true;
+    }
+    if (!found) return null;
+    return touch;
+  }
+
+  function stamp(touch) {
+    touch.landing_page = clip(window.location.pathname, 200);
+    touch.ts = Date.now();
+    return touch;
+  }
+
+  var state = fresh(readStore()) || fresh(readCookie());
+  var touch = currentTouch();
+  if (touch) {
+    stamp(touch);
+    // A direct first visit stays first touch; the last non-direct source is last touch.
+    if (!state) state = { first: touch, last: touch };
+    else state.last = touch;
+  } else if (!state) {
+    var direct = stamp({});
+    state = { first: direct, last: direct };
+  }
+  if (!state.first_referrer) {
+    try { state.first_referrer = document.referrer ? clip(new URL(document.referrer).origin, 200) : "(direct)"; }
+    catch (e) { state.first_referrer = "(direct)"; }
+  }
+
+  try { window.localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
   try {
-    var saved = JSON.parse(window.sessionStorage.getItem(STORE) || "{}") || {};
-    KEYS.forEach(function (k) {
-      if (typeof saved[k] === "string" && saved[k]) found[k] = saved[k];
-    });
-  } catch (e) {}
-  try {
-    var q = new URLSearchParams(window.location.search);
-    KEYS.forEach(function (k) {
-      var v = q.get(k);
-      if (v) found[k] = v;
-    });
-  } catch (e) {}
-  try {
-    if (Object.keys(found).length) window.sessionStorage.setItem(STORE, JSON.stringify(found));
+    var value = encodeURIComponent(JSON.stringify(state));
+    if (value.length > 3500) {
+      // Keep the cookie under the browser limit: drop first-touch click ids first.
+      var small = JSON.parse(JSON.stringify(state));
+      CLICKS.forEach(function (k) { delete small.first[k]; });
+      value = encodeURIComponent(JSON.stringify(small));
+    }
+    if (value.length <= 3900) {
+      document.cookie =
+        COOKIE + "=" + value + "; path=/; max-age=" + MAX_AGE_DAYS * 86400 + "; samesite=lax" +
+        (isProd ? "; domain=.nevernoshow.com" : "") +
+        (window.location.protocol === "https:" ? "; secure" : "");
+    }
   } catch (e) {}
 
-  function hasAny() {
-    for (var i = 0; i < KEYS.length; i++) if (found[KEYS[i]]) return true;
-    return false;
+  var last = state.last;
+
+  function decorateUrl(href) {
+    var url;
+    try { url = new URL(href, window.location.href); } catch (e) { return href; }
+    var h = url.hostname;
+    var funnel = h === "go.nevernoshow.com" || h === "app.nevernoshow.com";
+    if (!funnel && h !== "buy.stripe.com" && h !== "checkout.stripe.com") return href;
+    var p = url.searchParams;
+    var content = p.get("utm_content");
+    if (funnel && content && content !== last.utm_content && !p.get("nns_cta")) p.set("nns_cta", content);
+    // The page's built-in utm tags would overwrite the real source, so they never travel.
+    UTMS.forEach(function (k) {
+      if (last[k]) p.set(k, last[k]);
+      else p.delete(k);
+    });
+    CLICKS.forEach(function (k) { if (last[k]) p.set(k, last[k]); });
+    return url.toString();
   }
 
   function decorate(a) {
-    if (!hasAny() || !a) return;
-    try {
-      var url = new URL(a.href, window.location.href);
-      if (url.hostname !== "go.nevernoshow.com") return;
-      var changed = false;
-      KEYS.forEach(function (k) {
-        if (found[k] && url.searchParams.get(k) !== found[k]) {
-          url.searchParams.set(k, found[k]);
-          changed = true;
-        }
-      });
-      if (changed) a.href = url.toString();
-    } catch (e) {}
+    if (!a || !a.href) return;
+    var next = decorateUrl(a.href);
+    if (next !== a.href) a.href = next;
   }
-
   function decorateAll() {
-    if (!hasAny()) return;
-    var links = document.querySelectorAll('a[href*="go.nevernoshow.com"]');
+    var links = document.querySelectorAll(
+      'a[href*="go.nevernoshow.com"], a[href*="app.nevernoshow.com"], a[href*="buy.stripe.com"], a[href*="checkout.stripe.com"]'
+    );
     for (var i = 0; i < links.length; i++) decorate(links[i]);
   }
+
+  window.nnsAttribution = { get: function () { return state; }, decorateUrl: decorateUrl };
 
   decorateAll();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorateAll);
@@ -366,98 +475,98 @@
       true
     );
   });
+})();
 
-  // 5. Live Rep Popup Modal for Talk to a rep now CTAs
-  (function () {
-    var modalEl = null;
-    var iframeEl = null;
-    var extLinkEl = null;
-    var lastFocus = null;
+// 6. Live Rep Popup Modal for Talk to a rep now CTAs
+(function () {
+  var modalEl = null;
+  var iframeEl = null;
+  var extLinkEl = null;
+  var lastFocus = null;
 
-    function injectStyles() {
-      if (document.getElementById("nns-rep-modal-css")) return;
-      var s = document.createElement("style");
-      s.id = "nns-rep-modal-css";
-      s.textContent =
-        ".nns-modal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(18,18,18,0.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}" +
-        ".nns-modal-backdrop.open{display:flex}" +
-        ".nns-modal-dialog{position:relative;width:min(960px,100%);height:min(760px,calc(100dvh - 32px));background:#0b1414;border:1px solid rgba(27,224,158,0.28);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,0.55)}" +
-        ".nns-modal-bar{flex:0 0 52px;background:#042729;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 0 18px;border-bottom:1px solid rgba(255,255,255,0.12)}" +
-        ".nns-modal-title{display:inline-flex;align-items:center;gap:10px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:-0.01em;color:#ffffff;min-width:0}" +
-        ".nns-modal-dot{width:9px;height:9px;border-radius:999px;background:#1be09e;box-shadow:0 0 0 4px rgba(27,224,158,0.22);flex-shrink:0}" +
-        ".nns-modal-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}" +
-        ".nns-modal-ext{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;color:#d8e6e4;text-decoration:underline;text-underline-offset:4px}" +
-        ".nns-modal-ext:hover{color:#ffffff}" +
-        ".nns-modal-close{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}" +
-        ".nns-modal-close:hover{background:rgba(255,255,255,0.12)}" +
-        ".nns-modal-close:focus-visible,.nns-modal-ext:focus-visible{outline:2px solid #1be09e;outline-offset:2px}" +
-        ".nns-modal-body{position:relative;flex:1 1 auto;background:#ffffff;overflow:hidden}" +
-        ".nns-modal-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#ffffff}" +
-        "@media (max-width:640px){.nns-modal-backdrop{padding:8px}.nns-modal-dialog{height:calc(100dvh - 16px);border-radius:12px}.nns-modal-ext{display:none}}";
-      document.head.appendChild(s);
-    }
+  function injectStyles() {
+    if (document.getElementById("nns-rep-modal-css")) return;
+    var s = document.createElement("style");
+    s.id = "nns-rep-modal-css";
+    s.textContent =
+      ".nns-modal-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(18,18,18,0.8);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}" +
+      ".nns-modal-backdrop.open{display:flex}" +
+      ".nns-modal-dialog{position:relative;width:min(960px,100%);height:min(760px,calc(100dvh - 32px));background:#0b1414;border:1px solid rgba(27,224,158,0.28);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,0.55)}" +
+      ".nns-modal-bar{flex:0 0 52px;background:#042729;color:#ffffff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 0 18px;border-bottom:1px solid rgba(255,255,255,0.12)}" +
+      ".nns-modal-title{display:inline-flex;align-items:center;gap:10px;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:-0.01em;color:#ffffff;min-width:0}" +
+      ".nns-modal-dot{width:9px;height:9px;border-radius:999px;background:#1be09e;box-shadow:0 0 0 4px rgba(27,224,158,0.22);flex-shrink:0}" +
+      ".nns-modal-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}" +
+      ".nns-modal-ext{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;color:#d8e6e4;text-decoration:underline;text-underline-offset:4px}" +
+      ".nns-modal-ext:hover{color:#ffffff}" +
+      ".nns-modal-close{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:#ffffff;font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}" +
+      ".nns-modal-close:hover{background:rgba(255,255,255,0.12)}" +
+      ".nns-modal-close:focus-visible,.nns-modal-ext:focus-visible{outline:2px solid #1be09e;outline-offset:2px}" +
+      ".nns-modal-body{position:relative;flex:1 1 auto;background:#ffffff;overflow:hidden}" +
+      ".nns-modal-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#ffffff}" +
+      "@media (max-width:640px){.nns-modal-backdrop{padding:8px}.nns-modal-dialog{height:calc(100dvh - 16px);border-radius:12px}.nns-modal-ext{display:none}}";
+    document.head.appendChild(s);
+  }
 
-    function ensureModal() {
-      if (modalEl) return;
-      injectStyles();
-      modalEl = document.createElement("div");
-      modalEl.id = "nns-rep-modal";
-      modalEl.className = "nns-modal-backdrop";
-      modalEl.setAttribute("role", "dialog");
-      modalEl.setAttribute("aria-modal", "true");
-      modalEl.setAttribute("aria-label", "Talk to a NeverNoShow rep live");
-      modalEl.innerHTML =
-        '<div class="nns-modal-dialog">' +
-          '<div class="nns-modal-bar">' +
-            '<span class="nns-modal-title"><span class="nns-modal-dot" aria-hidden="true"></span>NeverNoShow Live Rep</span>' +
-            '<div class="nns-modal-actions">' +
-              '<a class="nns-modal-ext" href="#" target="_blank" rel="noopener noreferrer">Open in new tab</a>' +
-              '<button type="button" class="nns-modal-close" aria-label="Close live call window">&times;</button>' +
-            '</div>' +
+  function ensureModal() {
+    if (modalEl) return;
+    injectStyles();
+    modalEl = document.createElement("div");
+    modalEl.id = "nns-rep-modal";
+    modalEl.className = "nns-modal-backdrop";
+    modalEl.setAttribute("role", "dialog");
+    modalEl.setAttribute("aria-modal", "true");
+    modalEl.setAttribute("aria-label", "Talk to a NeverNoShow rep live");
+    modalEl.innerHTML =
+      '<div class="nns-modal-dialog">' +
+        '<div class="nns-modal-bar">' +
+          '<span class="nns-modal-title"><span class="nns-modal-dot" aria-hidden="true"></span>NeverNoShow Live Rep</span>' +
+          '<div class="nns-modal-actions">' +
+            '<a class="nns-modal-ext" href="#" target="_blank" rel="noopener noreferrer">Open in new tab</a>' +
+            '<button type="button" class="nns-modal-close" aria-label="Close live call window">&times;</button>' +
           '</div>' +
-          '<div class="nns-modal-body">' +
-            '<iframe class="nns-modal-frame" title="NeverNoShow live call room" allow="camera; microphone; autoplay; display-capture; fullscreen; clipboard-write" allowfullscreen></iframe>' +
-          '</div>' +
-        '</div>';
-      document.body.appendChild(modalEl);
-      iframeEl = modalEl.querySelector(".nns-modal-frame");
-      extLinkEl = modalEl.querySelector(".nns-modal-ext");
-      var closeBtn = modalEl.querySelector(".nns-modal-close");
-      closeBtn.addEventListener("click", closeModal);
-      modalEl.addEventListener("click", function (ev) {
-        if (ev.target === modalEl) closeModal();
-      });
-      document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape" && modalEl && modalEl.classList.contains("open")) closeModal();
-      });
-    }
-
-    function openModal(url) {
-      ensureModal();
-      lastFocus = document.activeElement;
-      if (extLinkEl) extLinkEl.href = url;
-      if (iframeEl) iframeEl.src = url;
-      modalEl.classList.add("open");
-      document.documentElement.style.overflow = "hidden";
-      var closeBtn = modalEl.querySelector(".nns-modal-close");
-      if (closeBtn) closeBtn.focus();
-    }
-
-    function closeModal() {
-      if (!modalEl) return;
-      modalEl.classList.remove("open");
-      document.documentElement.style.overflow = "";
-      if (iframeEl) iframeEl.src = "about:blank";
-      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
-    }
-
-    document.addEventListener("click", function (ev) {
-      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      var a = ev.target && ev.target.closest ? ev.target.closest("a[data-live-cta]") : null;
-      if (!a || !a.href) return;
-      ev.preventDefault();
-      openModal(a.href);
+        '</div>' +
+        '<div class="nns-modal-body">' +
+          '<iframe class="nns-modal-frame" title="NeverNoShow live call room" allow="camera; microphone; autoplay; display-capture; fullscreen; clipboard-write" allowfullscreen></iframe>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modalEl);
+    iframeEl = modalEl.querySelector(".nns-modal-frame");
+    extLinkEl = modalEl.querySelector(".nns-modal-ext");
+    var closeBtn = modalEl.querySelector(".nns-modal-close");
+    closeBtn.addEventListener("click", closeModal);
+    modalEl.addEventListener("click", function (ev) {
+      if (ev.target === modalEl) closeModal();
     });
-  })();
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && modalEl && modalEl.classList.contains("open")) closeModal();
+    });
+  }
 
+  function openModal(url) {
+    ensureModal();
+    if (window.nnsAttribution) url = window.nnsAttribution.decorateUrl(url);
+    lastFocus = document.activeElement;
+    if (extLinkEl) extLinkEl.href = url;
+    if (iframeEl) iframeEl.src = url;
+    modalEl.classList.add("open");
+    document.documentElement.style.overflow = "hidden";
+    var closeBtn = modalEl.querySelector(".nns-modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modalEl) return;
+    modalEl.classList.remove("open");
+    document.documentElement.style.overflow = "";
+    if (iframeEl) iframeEl.src = "about:blank";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[data-live-cta]") : null;
+    if (!a || !a.href) return;
+    ev.preventDefault();
+    openModal(a.href);
+  });
 })();

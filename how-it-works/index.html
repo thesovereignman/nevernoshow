@@ -38,12 +38,20 @@
 <link rel="stylesheet" href="/assets/css/site-chrome-3s.css?v=20261222b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://nevernoshow.com/#organization", "name": "NeverNoShow", "url": "https://nevernoshow.com/", "logo": "https://nevernoshow.com/favicon-512.png"}, {"@type": "WebPage", "@id": "https://nevernoshow.com/how-it-works/#webpage", "url": "https://nevernoshow.com/how-it-works/", "name": "How NeverNoShow works", "isPartOf": {"@id": "https://nevernoshow.com/#website"}}]}</script>
 <!-- NeverNoShow measurement: Google Analytics 4, Meta Pixel and Roaspy -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com'] } });
+  // Google Analytics loads on the live site only, never on previews or localhost.
+  if (/^(www\.)?nevernoshow\.com$/.test(location.hostname)) {
+    (function (d) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG';
+      d.head.appendChild(s);
+    })(document);
+    gtag('js', new Date());
+    gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com', 'app.nevernoshow.com'] } });
+  }
 </script>
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -491,6 +499,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/direction-c.js?v=20261222d" defer></script>
+<script src="/assets/js/direction-c.js?v=20261225a" defer></script>
 </body>
 </html>

@@ -36,12 +36,20 @@
 <meta name="twitter:image" content="https://nevernoshow.com/og-speed-to-lead.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nevernoshow.com/#organization","name":"NeverNoShow","legalName":"coolestcompanyever.com LLC","url":"https://nevernoshow.com/","logo":"https://nevernoshow.com/favicon-512.png","email":"jason@coolestcompanyever.com","description":"NeverNoShow is a No-Appointment Sales system: a buyer taps once and a live video call opens with the seller's team in the browser, with the pitch, agreement and payment on the same call."},{"@type":"WebSite","@id":"https://nevernoshow.com/#website","url":"https://nevernoshow.com/","name":"NeverNoShow","publisher":{"@id":"https://nevernoshow.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://nevernoshow.com/#software","name":"NeverNoShow Live Call System","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://nevernoshow.com/","publisher":{"@id":"https://nevernoshow.com/#organization"},"description":"One-tap live video sales calls in the browser, pitch and objection replies on screen, sign and pay on the call into the seller's Stripe account, booking fallback with text and email reminders, recordings with transcripts and coaching notes.","offers":{"@type":"Offer","url":"https://go.nevernoshow.com/start/f/live-call-system?team=coolestcompanyevercom-llc","description":"Scale is $497 a month plus usage. White Label is $697 a month plus usage. Full pricing and usage rates: https://nevernoshow.com/pricing/"}},{"@type":"WebPage","@id":"https://nevernoshow.com/speed-to-lead#webpage","url":"https://nevernoshow.com/speed-to-lead","name":"Speed to Lead: Measure It and Fix It | NeverNoShow","description":"Speed to lead is the time between a buyer asking and your team talking to them. Learn how to measure yours and close the gap with a live call.","inLanguage":"en","isPartOf":{"@id":"https://nevernoshow.com/#website"},"publisher":{"@id":"https://nevernoshow.com/#organization"},"breadcrumb":{"@id":"https://nevernoshow.com/speed-to-lead#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nevernoshow.com/og-speed-to-lead.png"}},{"@type":"FAQPage","@id":"https://nevernoshow.com/speed-to-lead#faq","url":"https://nevernoshow.com/speed-to-lead","mainEntity":[{"@type":"Question","name":"What is speed to lead?","acceptedAnswer":{"@type":"Answer","text":"Speed to lead is the time from a buyer asking for contact to a person on your team actually talking with them. Automated replies and voicemails do not count."}},{"@type":"Question","name":"How do you calculate speed to lead?","acceptedAnswer":{"@type":"Answer","text":"Subtract the time the lead was created from the time of the first real conversation. Track it per lead and look at the median and the share of leads that never reached a conversation."}},{"@type":"Question","name":"What is a good speed to lead?","acceptedAnswer":{"@type":"Answer","text":"The best speed to lead is a conversation that starts the moment the buyer asks. Use your own last 30 days as the baseline and shorten it from there."}},{"@type":"Question","name":"Is speed to lead the same as lead response time?","acceptedAnswer":{"@type":"Answer","text":"Lead response time often counts the first attempt. Speed to lead, as used here, counts the first conversation, which is the moment that matters for the sale."}},{"@type":"Question","name":"What does speed to lead software do?","acceptedAnswer":{"@type":"Answer","text":"It shortens the gap between a lead coming in and a conversation starting. Some tools send faster messages. NeverNoShow opens a live video call with your team when the buyer taps."}},{"@type":"Question","name":"What happens to leads outside business hours?","acceptedAnswer":{"@type":"Answer","text":"With NeverNoShow, buyers outside live hours book a time and get text and email reminders before the call."}}]},{"@type":"BreadcrumbList","@id":"https://nevernoshow.com/speed-to-lead#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nevernoshow.com/"},{"@type":"ListItem","position":2,"name":"Speed to lead","item":"https://nevernoshow.com/speed-to-lead"}]}]}</script>
 <!-- NeverNoShow measurement: Google Analytics 4, Meta Pixel and Roaspy -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com'] } });
+  // Google Analytics loads on the live site only, never on previews or localhost.
+  if (/^(www\.)?nevernoshow\.com$/.test(location.hostname)) {
+    (function (d) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG';
+      d.head.appendChild(s);
+    })(document);
+    gtag('js', new Date());
+    gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com', 'app.nevernoshow.com'] } });
+  }
 </script>
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -202,7 +210,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/direction-c.js?v=20261222d" defer></script>
+<script src="/assets/js/direction-c.js?v=20261225a" defer></script>
 
 </body>
 </html>
