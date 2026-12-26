@@ -65,8 +65,8 @@
         if (videoIco) videoIco.setAttribute("hidden", "");
         if (bookIco) bookIco.removeAttribute("hidden");
       }
-      // Keep each button on its own attributed funnel link; only swap the
-      // utm_content suffix so booking clicks stay labeled as booking.
+      // Keep each button's own name on its funnel link as nns_cta, with the
+      // suffix swapped so booking clicks stay labeled as booking.
       try {
         var u = new URL(el.href, window.location.href);
         if (apiLink && u.hostname === "go.nevernoshow.com") {
@@ -80,7 +80,7 @@
           var content = baseContent;
           if (isLive) content = baseContent.replace("_book_time", "_talk_now");
           else content = baseContent.replace("_talk_now", "_book_time");
-          u.searchParams.set("utm_content", content);
+          u.searchParams.set("nns_cta", content);
         }
         el.href = u.toString();
       } catch (e) {}
@@ -179,7 +179,7 @@
   }
   function ctaId(a) {
     try {
-      var c = new URL(a.href, window.location.href).searchParams.get("utm_content");
+      var c = new URL(a.href, window.location.href).searchParams.get("nns_cta") || a.getAttribute("data-utm-content");
       if (c) return c;
     } catch (e) {}
     return a.id || "cta";
@@ -191,6 +191,36 @@
     if (a.closest("footer")) return "footer";
     return "body";
   }
+
+  // The visitor's last source, under our own names so it never overrides GA4's.
+  function withSource(params) {
+    try {
+      var last = window.nnsAttribution.get().last;
+      if (last.utm_source) params.nns_source = last.utm_source;
+      if (last.utm_medium) params.nns_medium = last.utm_medium;
+      if (last.utm_campaign) params.nns_campaign = last.utm_campaign;
+      if (last.utm_content) params.nns_content = last.utm_content;
+    } catch (e) {}
+    return params;
+  }
+
+  // Walkthrough video: once per page view, when playback really starts.
+  var vslPlayed = false;
+  document.addEventListener(
+    "playing",
+    function (ev) {
+      var v = ev.target;
+      if (vslPlayed || !v || v.tagName !== "VIDEO") return;
+      if (!/nevernoshow-vsl/.test(v.currentSrc || v.src || "")) return;
+      vslPlayed = true;
+      ga("vsl_play", withSource({
+        video_title: "NeverNoShow 49-second walkthrough",
+        video_location: v.closest("[role=dialog]") ? "modal" : "hero",
+        page_path: window.location.pathname
+      }));
+    },
+    true
+  );
 
   document.addEventListener(
     "click",
@@ -205,8 +235,7 @@
       var label = (a.textContent || "").trim();
       var isBook =
         /book/i.test(label) ||
-        /book_time/i.test(id) ||
-        /book_time/i.test(url.searchParams.get("utm_content") || "");
+        /book_time/i.test(id);
       var name = isBook ? "book_time_click" : "start_live_call_click";
       var params = {
         cta_id: id,
@@ -217,9 +246,7 @@
         page_path: window.location.pathname,
         transport_type: "beacon"
       };
-      ga(name, params);
-      ga("cta_click", params);
-      ga("outbound_offer_click", params);
+      ga(name, withSource(params));
       meta(isBook ? "Lead" : "Contact", { content_name: id, content_category: params.cta_location });
     },
     true
@@ -296,57 +323,139 @@
   })();
 })();
 
-// 5. Ad click params: carry fbclid, gclid, r_ad_id and fbc_id onto go.nevernoshow.com links.
-//    Params seen on any page are kept in sessionStorage so they survive internal
-//    page navigation on nevernoshow.com. Existing query params on the link are kept.
+// 5. Attribution: remember the first and last source that brought a visitor, and
+//    pass the last one onto go.nevernoshow.com, app.nevernoshow.com and Stripe links.
+//    Stored in localStorage and in the first-party cookie _nns_attr (shared across
+//    nevernoshow.com subdomains on the live site only). The CTA's own name travels
+//    as nns_cta, so utm_* always describe where the visitor really came from.
 (function () {
-  var KEYS = ["fbclid", "gclid", "r_ad_id", "fbc_id"];
-  var STORE = "nns_ad_click_params";
-  var found = {};
+  var UTMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"];
+  var CLICKS = ["fbclid", "gclid", "gbraid", "wbraid", "ttclid", "msclkid", "r_ad_id", "fbc_id"];
+  var STORE = "nns_attr";
+  var COOKIE = "_nns_attr";
+  var MAX_AGE_DAYS = 90;
+  var host = window.location.hostname;
+  var isProd = host === "nevernoshow.com" || host === "www.nevernoshow.com";
 
+  function clip(v, n) { return String(v).slice(0, n); }
+  function isOwnHost(h) { return h === "nevernoshow.com" || /\.nevernoshow\.com$/.test(h); }
+
+  function readCookie() {
+    try {
+      var m = document.cookie.match(/(?:^|; )_nns_attr=([^;]*)/);
+      return m ? JSON.parse(decodeURIComponent(m[1])) : null;
+    } catch (e) { return null; }
+  }
+  function readStore() {
+    try { return JSON.parse(window.localStorage.getItem(STORE) || "null"); } catch (e) { return null; }
+  }
+  function fresh(s) {
+    return s && s.first && s.last && Date.now() - (s.last.ts || 0) < MAX_AGE_DAYS * 864e5 ? s : null;
+  }
+
+  // What brought this page view, or null when it is an internal or direct view.
+  function currentTouch() {
+    var touch = {};
+    var found = false;
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var internal = isOwnHost((q.get("utm_source") || "").toLowerCase());
+      UTMS.forEach(function (k) {
+        var v = q.get(k);
+        if (v && !internal) { touch[k] = clip(v, 200); found = true; }
+      });
+      CLICKS.forEach(function (k) {
+        var v = q.get(k);
+        if (v) { touch[k] = clip(v, 500); found = true; }
+      });
+    } catch (e) {}
+    var ref = "";
+    try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
+    var external =
+      ref && !isOwnHost(ref) && ref !== "localhost" && !/^[\d.]+$/.test(ref) &&
+      !/\.vercel\.app$/.test(ref) && !/(^|\.)stripe\.com$/.test(ref);
+    if (!found && external) {
+      var search = ref.match(/^(?:www\.|search\.)?(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex)\./);
+      touch.utm_source = search ? search[1] : ref.replace(/^www\./, "");
+      touch.utm_medium = search ? "organic" : "referral";
+      found = true;
+    }
+    if (!found) return null;
+    return touch;
+  }
+
+  function stamp(touch) {
+    touch.landing_page = clip(window.location.pathname, 200);
+    touch.ts = Date.now();
+    return touch;
+  }
+
+  var state = fresh(readStore()) || fresh(readCookie());
+  var touch = currentTouch();
+  if (touch) {
+    stamp(touch);
+    // A direct first visit stays first touch; the last non-direct source is last touch.
+    if (!state) state = { first: touch, last: touch };
+    else state.last = touch;
+  } else if (!state) {
+    var direct = stamp({});
+    state = { first: direct, last: direct };
+  }
+  if (!state.first_referrer) {
+    try { state.first_referrer = document.referrer ? clip(new URL(document.referrer).origin, 200) : "(direct)"; }
+    catch (e) { state.first_referrer = "(direct)"; }
+  }
+
+  try { window.localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
   try {
-    var saved = JSON.parse(window.sessionStorage.getItem(STORE) || "{}") || {};
-    KEYS.forEach(function (k) {
-      if (typeof saved[k] === "string" && saved[k]) found[k] = saved[k];
-    });
-  } catch (e) {}
-  try {
-    var q = new URLSearchParams(window.location.search);
-    KEYS.forEach(function (k) {
-      var v = q.get(k);
-      if (v) found[k] = v;
-    });
-  } catch (e) {}
-  try {
-    if (Object.keys(found).length) window.sessionStorage.setItem(STORE, JSON.stringify(found));
+    var value = encodeURIComponent(JSON.stringify(state));
+    if (value.length > 3500) {
+      // Keep the cookie under the browser limit: drop first-touch click ids first.
+      var small = JSON.parse(JSON.stringify(state));
+      CLICKS.forEach(function (k) { delete small.first[k]; });
+      value = encodeURIComponent(JSON.stringify(small));
+    }
+    if (value.length <= 3900) {
+      document.cookie =
+        COOKIE + "=" + value + "; path=/; max-age=" + MAX_AGE_DAYS * 86400 + "; samesite=lax" +
+        (isProd ? "; domain=.nevernoshow.com" : "") +
+        (window.location.protocol === "https:" ? "; secure" : "");
+    }
   } catch (e) {}
 
-  function hasAny() {
-    for (var i = 0; i < KEYS.length; i++) if (found[KEYS[i]]) return true;
-    return false;
+  var last = state.last;
+
+  function decorateUrl(href) {
+    var url;
+    try { url = new URL(href, window.location.href); } catch (e) { return href; }
+    var h = url.hostname;
+    var funnel = h === "go.nevernoshow.com" || h === "app.nevernoshow.com";
+    if (!funnel && h !== "buy.stripe.com" && h !== "checkout.stripe.com") return href;
+    var p = url.searchParams;
+    var content = p.get("utm_content");
+    if (funnel && content && content !== last.utm_content && !p.get("nns_cta")) p.set("nns_cta", content);
+    // The page's built-in utm tags would overwrite the real source, so they never travel.
+    UTMS.forEach(function (k) {
+      if (last[k]) p.set(k, last[k]);
+      else p.delete(k);
+    });
+    CLICKS.forEach(function (k) { if (last[k]) p.set(k, last[k]); });
+    return url.toString();
   }
 
   function decorate(a) {
-    if (!hasAny() || !a) return;
-    try {
-      var url = new URL(a.href, window.location.href);
-      if (url.hostname !== "go.nevernoshow.com") return;
-      var changed = false;
-      KEYS.forEach(function (k) {
-        if (found[k] && url.searchParams.get(k) !== found[k]) {
-          url.searchParams.set(k, found[k]);
-          changed = true;
-        }
-      });
-      if (changed) a.href = url.toString();
-    } catch (e) {}
+    if (!a || !a.href) return;
+    var next = decorateUrl(a.href);
+    if (next !== a.href) a.href = next;
   }
-
   function decorateAll() {
-    if (!hasAny()) return;
-    var links = document.querySelectorAll('a[href*="go.nevernoshow.com"]');
+    var links = document.querySelectorAll(
+      'a[href*="go.nevernoshow.com"], a[href*="app.nevernoshow.com"], a[href*="buy.stripe.com"], a[href*="checkout.stripe.com"]'
+    );
     for (var i = 0; i < links.length; i++) decorate(links[i]);
   }
+
+  window.nnsAttribution = { get: function () { return state; }, decorateUrl: decorateUrl };
 
   decorateAll();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", decorateAll);

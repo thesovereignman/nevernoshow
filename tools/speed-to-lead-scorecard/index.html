@@ -34,12 +34,20 @@
 <meta name="twitter:image" content="https://nevernoshow.com/og.png">
 
 <!-- NeverNoShow measurement: Google Analytics 4, Meta Pixel and Roaspy -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com'] } });
+  // Google Analytics loads on the live site only, never on previews or localhost.
+  if (/^(www\.)?nevernoshow\.com$/.test(location.hostname)) {
+    (function (d) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG';
+      d.head.appendChild(s);
+    })(document);
+    gtag('js', new Date());
+    gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com', 'app.nevernoshow.com'] } });
+  }
 </script>
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -346,7 +354,7 @@
   ids.forEach(function (id) { var el = document.getElementById(id); el.addEventListener("input", run); });
 })();
 </script>
-<script src="/assets/js/direction-c.js?v=20261222d" defer></script>
+<script src="/assets/js/direction-c.js?v=20261225a" defer></script>
 
 </body>
 </html>

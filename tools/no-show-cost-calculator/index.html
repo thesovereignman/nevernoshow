@@ -36,12 +36,20 @@
 <meta name="twitter:image:alt" content="No-show cost calculator: booked calls times no-show rate times close rate times deal value.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nevernoshow.com/#organization","name":"NeverNoShow","legalName":"coolestcompanyever.com LLC","url":"https://nevernoshow.com/","logo":"https://nevernoshow.com/favicon-512.png","email":"jason@coolestcompanyever.com","description":"NeverNoShow is a No-Appointment Sales system: a buyer taps once and a live video call opens with the seller's team in the browser, with the pitch, agreement and payment on the same call."},{"@type":"WebSite","@id":"https://nevernoshow.com/#website","url":"https://nevernoshow.com/","name":"NeverNoShow","publisher":{"@id":"https://nevernoshow.com/#organization"}},{"@type":"WebPage","@id":"https://nevernoshow.com/tools/no-show-cost-calculator#webpage","url":"https://nevernoshow.com/tools/no-show-cost-calculator","name":"No-Show Cost Calculator for Sales Calls","description":"See what missed sales calls cost you each month and each year. Enter your booked calls, show rate, close rate and deal value.","inLanguage":"en","isPartOf":{"@id":"https://nevernoshow.com/#website"},"publisher":{"@id":"https://nevernoshow.com/#organization"},"breadcrumb":{"@id":"https://nevernoshow.com/tools/no-show-cost-calculator#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nevernoshow.com/assets/seo/og-no-show-calculator.png"}},{"@type":"WebApplication","@id":"https://nevernoshow.com/tools/no-show-cost-calculator#app","name":"No-Show Cost Calculator","url":"https://nevernoshow.com/tools/no-show-cost-calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","url":"https://nevernoshow.com/tools/no-show-cost-calculator","description":"In-browser calculator. Enter your own numbers."},"publisher":{"@id":"https://nevernoshow.com/#organization"}},{"@type":"FAQPage","@id":"https://nevernoshow.com/tools/no-show-cost-calculator#faq","mainEntity":[{"@type":"Question","name":"How do I calculate show rate?","acceptedAnswer":{"@type":"Answer","text":"Calls held divided by calls booked, times 100."}},{"@type":"Question","name":"What is a good show rate?","acceptedAnswer":{"@type":"Answer","text":"It depends on how the call was booked. Measure your own first."}},{"@type":"Question","name":"Does this tool store my numbers?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser."}},{"@type":"Question","name":"Is the result a promise?","acceptedAnswer":{"@type":"Answer","text":"No. It shows what missed calls cost at your numbers."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nevernoshow.com/"},{"@type":"ListItem","position":2,"name":"No-show cost calculator","item":"https://nevernoshow.com/tools/no-show-cost-calculator"}],"@id":"https://nevernoshow.com/tools/no-show-cost-calculator#breadcrumb"}]}</script>
 <!-- NeverNoShow measurement: Google Analytics 4, Meta Pixel and Roaspy -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com'] } });
+  // Google Analytics loads on the live site only, never on previews or localhost.
+  if (/^(www\.)?nevernoshow\.com$/.test(location.hostname)) {
+    (function (d) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-49N6JX65HG';
+      d.head.appendChild(s);
+    })(document);
+    gtag('js', new Date());
+    gtag('config', 'G-49N6JX65HG', { linker: { domains: ['nevernoshow.com', 'go.nevernoshow.com', 'app.nevernoshow.com'] } });
+  }
 </script>
 <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -217,7 +225,7 @@
 <div class="sticky-bar">
   <a class="btn btn-primary btn-funnel" id="sticky-cta" data-live-cta href="https://go.nevernoshow.com/start/f/live-call-system?team=coolestcompanyevercom-llc&amp;utm_source=nevernoshow.com&amp;utm_medium=organic&amp;utm_campaign=no-show-cost-calculator&amp;utm_content=sticky_talk_now"><span class="cta-label">Talk to a rep now</span><span class="cta-sub"><svg class="cta-ico" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><svg class="cta-ico cta-ico-book" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span class="cta-sub-text">Live in seconds, with a real person</span></span></a>
 </div>
-<script src="/assets/js/direction-c.js?v=20261222d" defer></script>
+<script src="/assets/js/direction-c.js?v=20261225a" defer></script>
 <script>
 (function(){
 function num(id){var el=document.getElementById(id);if(el.value.trim()===''){return null;}var v=parseFloat(el.value);return isFinite(v)?v:NaN;}
