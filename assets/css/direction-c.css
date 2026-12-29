@@ -2001,6 +2001,8 @@ section.close .card .btn { margin-top: auto; }
    ============================================================ */
 @media (max-width: 768px) {
   .site-nav .wrap { gap: 8px; }
+  .site-nav .brand-wordmark { display: none; }
+  .site-nav .brand { min-width: 44px; justify-content: center; gap: 0; }
   .nav-actions { gap: 8px; margin-left: auto; }
   .nav-actions .btn-nav.btn-funnel-compact {
     display: inline-flex;
