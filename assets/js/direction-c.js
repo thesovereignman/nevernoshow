@@ -307,6 +307,13 @@
       } else {
         show = window.scrollY > 320;
       }
+      // Keep the footer fully reachable: hide the bar as soon as the footer
+      // comes within reach of it.
+      var footer = document.querySelector("footer.site-footer") || document.querySelector("footer");
+      if (show && footer) {
+        var barH = bar.offsetHeight || 0;
+        if (footer.getBoundingClientRect().top <= window.innerHeight - barH) show = false;
+      }
       setVisible(show);
     }
     var ticking = false;
