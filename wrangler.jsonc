@@ -5,9 +5,18 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "routes": [
-    { "pattern": "nevernoshow.com", "custom_domain": true },
-    { "pattern": "www.nevernoshow.com", "custom_domain": true },
-    { "pattern": "site.nevernoshow.com", "custom_domain": true }
+    {
+      "pattern": "nevernoshow.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.nevernoshow.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "site.nevernoshow.com",
+      "custom_domain": true
+    }
   ],
   "assets": {
     "directory": ".",
@@ -15,5 +24,17 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": true
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "APPLICATIONS",
+      "id": "2271429352274fb0a6ba5bde95f300b6"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "APPLY_EMAIL",
+      "destination_address": "jason@coolestcompanyever.com"
+    }
+  ]
 }
