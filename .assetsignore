@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+api
+docs
+vercel.json
+wrangler.jsonc
+worker.js
+README.md
